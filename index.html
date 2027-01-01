@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Стержень</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#131318">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="claude:search" content="Ежедневный трекер привычек на русском: четыре коротких шага в день для головы, эмоций, денег и общения. В нём тренируют память и внимание, отмечают настроение, дышат, записывают траты, разбирают жизненные ситуации, учатся узнавать манипуляции, читают подборку новостей с вопросами для разговора, смотрят время намаза и итоги недели. Тёмный экран, где из цветных блоков растёт башня дней. Habit tracker, mood diary, budget.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#131318;--up:#1f1f27;--line:#35353f;--ink:#f4f3f0;--dim:#b3b1bb;--h:#7295ff;--s:#ff8066;--m:#3ecf98;--p:#f5c84c;--c:var(--ink)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
+main{max-width:620px;margin:auto;padding:26px 18px 120px;outline:0}
+h1{font-size:34px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:0}
+h2{font-size:20px;line-height:1.25;font-weight:800;margin:34px 0 12px}
+h3{font-size:17px;line-height:1.3;font-weight:600;margin:0}
+p{margin:8px 0;overflow-wrap:anywhere}.dim{color:var(--dim)}.sm{font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:12px;background:var(--up);padding:10px 16px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.go{width:100%;min-height:54px;background:var(--c);color:#131318;font-weight:800;font-size:17px;margin-top:16px}
+.ln{background:none;padding:10px 0;text-decoration:underline;text-underline-offset:4px;color:var(--dim)}
+input,select,textarea{width:100%;min-height:48px;background:var(--bg);border:1.5px solid #6a6975;border-radius:12px;padding:11px 13px;font-size:16px}
+textarea{min-height:92px;resize:vertical;display:block}input[type=range]{padding:0;border:0;accent-color:var(--c)}
+label{display:block;margin:14px 0;font-weight:600}label>input,label>select,label>textarea{margin-top:6px;font-weight:400}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}.row>.f{flex:1}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.box{background:var(--up);border-radius:18px;padding:18px;margin:16px 0}.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+.box button:not(.go):not(.ln):not([aria-pressed=true]):not([style]){background:#33333e}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips button[aria-pressed=true]{background:var(--c);color:#131318;font-weight:600}
+.h{--c:var(--h)}.s{--c:var(--s)}.m{--c:var(--m)}.p{--c:var(--p)}
+.hero{display:flex;gap:26px;align-items:flex-end;margin:26px 0 22px;min-height:230px}
+.tw{flex:0 0 42%;max-width:230px;display:flex;flex-direction:column;gap:5px;border-bottom:4px solid var(--line);padding-bottom:5px}
+.fl{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;height:19px}.fl i,.wk i{border-radius:5px;background:var(--line)}.fl .on,.wk .on{background:var(--c)}
+.fl.now{height:38px}.fl.miss{height:5px;width:60%;align-self:center;display:block;background:var(--line);border-radius:3px}
+.num{font-size:clamp(64px,20vw,104px);line-height:.9;font-weight:800;letter-spacing:-.05em}
+.st{width:100%;display:flex;gap:14px;align-items:center;text-align:left;background:none;border-top:1px solid var(--line);border-radius:0;padding:14px 0}
+.st>i{flex:none;width:30px;height:30px;border-radius:9px;border:2.5px solid var(--c);display:grid;place-items:center}.st.ok>i{background:var(--c)}
+.st>span{flex:1}.st b,.st small{display:block}.st b{font-size:17px}.st small{color:var(--dim);font-size:14px}.st em{font-style:normal;color:var(--dim);font-size:14px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:7px 0 16px}.bar i{display:block;height:100%;background:var(--c)}
+.big{font-size:clamp(52px,16vw,84px);font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--c);overflow-wrap:anywhere}
+.tx{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:8px 0}.tx>div{flex:1;overflow-wrap:anywhere}.tx b{white-space:nowrap}
+.x{background:none;width:44px;padding:0;color:var(--dim);font-size:22px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:22px 0 12px;text-align:center;font-size:14px;color:var(--dim)}.wk i{display:block;height:38px;margin-bottom:5px}
+.op{display:block;width:100%;text-align:left;margin:10px 0;padding:14px 16px;line-height:1.4}.op.pick{outline:2.5px solid var(--c)}.op small{display:block;color:var(--dim);font-size:14.5px;margin-top:7px}.op small b{color:var(--ink)}
+.stage{min-height:210px;display:grid;place-items:center;text-align:center;font-weight:800}.stage span{font-size:clamp(38px,13vw,68px);letter-spacing:.03em;line-height:1.1}
+.air{width:210px;height:210px;border-radius:50%;background:var(--c);color:#131318;display:grid;place-items:center;margin:34px auto;font-size:22px;font-weight:800;text-align:center;transform:scale(.68);transition:transform linear}
+nav{position:fixed;inset:auto 0 0;background:#1a1a21;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+nav div{max-width:620px;margin:auto;display:flex;justify-content:space-around}
+nav a{color:var(--dim);text-decoration:none;font-size:13px;padding:11px 3px 12px;min-height:54px;text-align:center}nav a::before{content:"";display:block;width:26px;height:8px;border-radius:3px;background:var(--line);margin:0 auto 6px}
+nav a[aria-current]{color:var(--ink);font-weight:600}nav a[aria-current]::before{background:var(--c)}
+a{color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#131318;border-radius:12px;padding:6px 8px 6px 16px;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100% - 32px)}#toast[hidden]{display:none}#toast button{background:none;font-weight:800;text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.air{transition:none;transform:none!important}}
+</style></head><body>
+<main id="app" tabindex="-1"><h1>Стержень</h1><p id="boot">Загружаю…</p></main>
+<nav aria-label="Разделы"><div id="nav"></div></nav>
+<div id="toast" role="status" hidden></div>
+<script>
+// понятное сообщение вместо пустого экрана и поддержка старых браузеров
+window.onerror=function(m){var b=document.getElementById('boot');if(b)b.textContent='Не получилось запустить. Обнови браузер или открой страницу в Chrome. Ошибка: '+m};
+if(!Array.prototype.at)Array.prototype.at=function(n){return this[n<0?this.length+n:n]};
+if(!window.globalThis)window.globalThis=window;
+</script>
+<script src="kg2027.js" async onload="window.again&&again()"></script><script src="adhan.js" async onload="window.again&&again()"></script>
+<script>
+{
+// ---------- Контент ----------
+const EMO=['Спокойствие','Радость','Интерес','Тревога','Злость','Грусть','Усталость','Стыд','Одиночество','Обида'];
+const HARD=['Тревога','Злость','Грусть','Усталость','Стыд','Одиночество','Обида'];
+const CATS=['Еда','Транспорт','Дом','Развлечения','Покупки','Здоровье','Учёба','Другое'];
+const CUR=['₽','с','₸','сум','₴','Br','$','€'];
+const LESSONS=[
+['Сначала отложи, потом трать','Переводи 10% в день, когда пришли деньги. К концу месяца «остатка» обычно не бывает.','Поставь автоперевод на день зарплаты.'],
+['Подушка безопасности','Это запас на 3–6 месяцев обычных расходов. Он нужен, чтобы поломка или потеря работы не превращались в долг.','Посчитай, сколько стоит один твой месяц.'],
+['Правило 24 часов','Хочется купить незапланированное? Подожди сутки. Часто желание проходит само.','Запиши одну покупку, которую отложишь до завтра.'],
+['Доход вырос, расходы стоят','Если с каждой прибавкой растут и траты, свободных денег не станет больше.','Реши заранее: половина любой прибавки идёт в накопления.'],
+['Процентные долги закрывай первыми','Лихва (риба) в исламе запрещена, а кредит под 25% ещё и быстро съедает доход. Новых таких долгов лучше не брать.','Выпиши все долги и выбери, какой закроешь первым.'],
+['Инфляция','Деньги, которые просто лежат, теряют силу. При инфляции 8% сто тысяч через год купят примерно на 92,6 тысячи.','Узнай о халяльных способах сохранить деньги: торговля, доля в деле, исламские фонды. Условия проверь у знающего человека.'],
+['Прибыль снова в дело','Если вкладывать прибыль от торговли обратно, растёт и само дело. Убыток тоже возможен, гарантий нет.','Реши, какую часть прибыли ты будешь возвращать в дело.'],
+['Не клади всё в одно место','Одна компания может упасть и не подняться. Много разных снижают риск, хотя не убирают его.','Посмотри, не лежит ли всё твоё в одном месте.'],
+['Признак обмана','«Высокий доход без риска» и «решай сегодня» вместе почти всегда означают мошенников.','Дай себе правило: никаких вложений в день предложения.'],
+['Навык тоже актив','Навык, за который хорошо платят, часто поднимает доход сильнее, чем экономия на кофе.','Выбери один навык и дай ему 20 минут сегодня.'],
+['Подписки','Мелкие списания незаметны, но за год складываются в крупную сумму.','Открой список подписок и отключи одну.'],
+['Деньги в долг','Давай столько, сколько не страшно потерять. Так ты бережёшь и деньги, и дружбу.','Назови себе эту сумму заранее.']];
+const SHIFT=[
+['У меня не получилось, значит, я слабак',['Один способ не сработал. Что поменяю в следующий раз?','Больше не буду пробовать','Виноваты другие'],'Неудача описывает попытку, а не тебя.'],
+['Ему просто повезло',['Жизнь несправедлива, и всё','Удача могла помочь. А что из его действий могу повторить я?','Он точно кого-то обманул'],'Удача бывает, но повторить можно только действия.'],
+['Начну с понедельника',['Начну, когда появится настрой','Сделаю идеально или никак','Сделаю 5 минут прямо сейчас'],'Настрой чаще приходит после начала, а не до.'],
+['Я не могу себе это позволить',['Нужно ли мне это? Если да, какой у меня план?','Возьму в рассрочку, там видно будет','Мне ничего хорошего не положено'],'Вопрос включает план, а приговор его выключает.'],
+['Все вокруг уже успешнее меня',['Надо показать, что у меня тоже всё круто','Я вижу чужую витрину. Что у меня изменилось за год?','Догонять уже поздно'],'Честнее всего сравнивать себя с собой.'],
+['Если откажу, со мной перестанут общаться',['Лучше всегда соглашаться','Сначала соглашусь, потом пропаду','Можно отказать спокойно. Кому я важен, тот поймёт'],'Ясный отказ уважительнее, чем согласие и пропажа.'],
+['Я обязан быть сильным и молчать',['Попросить помощи тоже поступок. Кому я могу написать?','Никому до меня нет дела','Отвлекусь, само пройдёт'],'Поддержка помогает держаться, это не слабость.']];
+const SIT=[
+['Девушки','В кафе сидит девушка с книгой, которая тебе знакома. Хочется познакомиться.',[['«Привет! Как тебе эта книга? Мне концовка запомнилась»',2,'Легко, по делу и просто ответить. Если отвечает коротко, пожелай хорошего дня и отойди.'],['«Девушка, вашей маме зять не нужен?»',0,'Заготовка говорит, что тебе всё равно, с кем знакомиться.'],['Долго смотреть и ждать, что она подойдёт',0,'Долгий взгляд со стороны скорее пугает.']]],
+['Девушки','Она отвечает: «Сегодня был тяжёлый день на работе».',[['«Понятно»',0,'Разговор закрылся, и она осталась с этим одна.'],['«Звучит утомительно. Что было самым тяжёлым?»',2,'Сначала признать чувство, потом один вопрос.'],['«Да ладно, вот у меня день был!»',0,'Ты забираешь внимание себе.']]],
+['Девушки','Хочешь позвать на встречу после недели переписки.',[['«Может, как-нибудь где-нибудь увидимся?»',1,'Намерение есть, но отвечать не на что. Добавь место и день.'],['«Ты мне должна встречу, я столько времени потратил»',0,'Никто не должен за внимание. Это давление.'],['«Мне с тобой интересно. Хочешь в субботу посидеть в кафе на площади?»',2,'Честно, конкретно, в людном месте и легко отказаться.']]],
+['Девушки','Она отвечает: «Ты классный, но я не готова к отношениям».',[['«Понял, спасибо за честность. Хорошего тебе вечера»',2,'Ты уважаешь её решение и себя тоже.'],['«Дай мне шанс, я докажу!»',0,'Уговоры после отказа ощущаются как давление.'],['«Ну и не больно-то хотелось»',0,'Обида понятна, но так ты ранишь в ответ.']]],
+['Девушки','Она долго не отвечает, и ты злишься.',[['Отправить десять сообщений подряд',0,'Это выплеск тревоги, а не разговор.'],['«Мне тревожно, когда ты пропадаешь на весь день. Как нам удобнее договориться?»',2,'Чувство, факт и предложение. Без обвинений.'],['Не отвечать ей два дня в отместку',0,'Наказание молчанием не решает проблему.']]],
+['Девушки','Вы вместе, и вы поссорились из-за твоих опозданий.',[['«Ты вечно придираешься»',0,'Слово «вечно» переводит разговор в войну.'],['«Ну прости, если ты обиделась»',1,'Похоже на извинение, но вина будто на ней.'],['«Ты права, тебе пришлось ждать. В следующий раз напишу за час, если задержусь»',2,'Признать, назвать вред, сказать, что изменишь.']]],
+['Девушки','Она тебе нравится, и намерения у тебя серьёзные.',[['«Ты мне нравишься, и я настроен серьёзно. Если тебе это близко, как правильно познакомиться с твоей семьёй?»',2,'Честно и уважительно. Она может спокойно ответить «да», «нет» или «подумаю».'],['Намекать месяцами и ревновать',0,'Она не знает, чего ты хочешь, а ревность давит.'],['Сказать: «Просто общаемся», хотя думаешь о браке',1,'Так спокойнее сегодня, но вы оба можете ошибиться в ожиданиях.']]],
+['Друзья','Друг пишет: «Всё надоело, сил нет».',[['«Не ной, у всех так»',0,'После такого больше не делятся.'],['«Слышу тебя. Хочешь выговориться или вместе подумать, что делать?»',2,'Ты спрашиваешь, какая помощь нужна. Если речь о нежелании жить, оставайся на связи и зовите помощь сразу.'],['«Тебе надо в зал ходить»',1,'Совет может быть верным, но сначала выслушай.']]],
+['Друзья','Друг просит в долг крупную сумму.',[['Дать последнее и потом злиться',0,'Ты рискуешь и деньгами, и дружбой.'],['Перестать отвечать',0,'Молчание ранит сильнее отказа.'],['«Столько дать не смогу. Давай подумаем, какие ещё есть варианты»',2,'Ясно про деньги, тепло про человека.']]],
+['Друзья','В компании тебя задели шуткой про внешность.',[['«Бро, эта тема мне неприятна, давай без неё»',2,'Коротко, спокойно и без ответного удара.'],['Посмеяться и злиться весь вечер',1,'Понятная реакция, но друзья не узнают о границе.'],['Ударить шуткой больнее',0,'Так начинается соревнование, кто обиднее.']]],
+['Друзья','Друзья зовут гулять, а тебе надо отдохнуть.',[['Согласиться и не прийти',0,'Так теряют доверие.'],['«Сегодня пас, нужен отдых. Давай в пятницу?»',2,'Честный отказ и новая дата.'],['Придумать, что заболел',1,'Сработает раз, но врать не нужно: отдых тоже причина.']]],
+['Друзья','Вы не общались полгода, а ты скучаешь.',[['Ждать, пока напишут первыми',0,'Возможно, там ждут того же.'],['«Ну ты и пропал, друг называется»',0,'С упрёка тяжело начать тепло.'],['«Услышал нашу песню и вспомнил тебя. Как ты?»',2,'Конкретное воспоминание и простой вопрос.']]],
+['Друзья','Друг получил работу мечты, а тебе завидно.',[['«Поздравляю! Расскажи, как у тебя получилось?»',2,'Зависть нормальна. Её можно превратить в любопытство.'],['«Там, говорят, платят мало»',0,'Так ты гасишь чужую радость.'],['Промолчать',1,'Не обидно, но друг заметит тишину.']]],
+['Друзья','Ты сорвался и накричал на друга.',[['Сделать вид, что ничего не было',0,'Обида останется между вами.'],['«Вчера я накричал, это было неправильно. Прости. Как ты?»',2,'Назвать поступок, извиниться, дать сказать.'],['«Прости, но ты сам довёл»',0,'Всё после «но» отменяет извинение.']]],
+['Харизма','Ты в компании, все говорят, а ты молчишь и думаешь, что сказать умного.',[['Ждать идеальную фразу',0,'Пока ищешь идеальную, разговор уходит дальше.'],['Спросить рассказчика: «И что ты тогда сделал?»',2,'Тихому не нужно всех перекричать. Хороший вопрос уже делает тебя заметным.'],['Громко сменить тему на себя',0,'Внимание получишь, но тепла будет меньше.']]],
+['Харизма','Новый знакомый говорит, что увлекается горами.',[['«Круто»',1,'Приятно, но за что зацепиться дальше?'],['«А я в горах не был, там холодно»',0,'Ты перевёл разговор на себя и закрыл тему.'],['«Ого. А с чего у тебя это началось?»',2,'Вопрос про начало помогает человеку рассказать историю.']]],
+['Харизма','Тебя хвалят: «Отличная работа!»',[['«Спасибо, мне приятно. Я правда старался»',2,'Принять похвалу спокойно и есть уверенность.'],['«Да ерунда, случайно вышло»',0,'Ты обесцениваешь себя и вкус того, кто хвалит.'],['Опустить глаза и промолчать',1,'Понятно для застенчивого. Хватит и короткого «спасибо».']]],
+['Харизма','Ты сбился посреди рассказа, и все смотрят.',[['Резко замолчать и уйти',0,'Мозг запомнит это как опасность, и в следующий раз будет труднее.'],['Улыбнуться: «Так, потерял мысль. О чём я? А, вот»',2,'Лёгкость к своей ошибке располагает сильнее гладкой речи.'],['Долго извиняться',1,'Одного слова достаточно, остальные уже забыли.']]],
+['Харизма','Одногруппник или коллега сидит один и выглядит расстроенным.',[['«Ты какой-то грустный, улыбнись!»',0,'Просьба улыбнуться не убирает причину.'],['Решить, что это не твоё дело',1,'Иногда человеку нужно побыть одному, но можно спросить.'],['«Привет. Хочешь, посижу рядом или принесу чай?»',2,'Отзывчивость начинается с малого предложения, от которого легко отказаться.']]],
+['Манипуляции','«Если бы ты меня любил, ты бы дал мне пароль от телефона».',[['Просьба о доверии',0,'Доверие не требует доказательств под условием.'],['Давление через чувство: любовь в обмен на уступку',2,'Ответ: «Я тебя люблю, и пароль останется моим. Что тебя тревожит?»'],['Шутка',0,'Может звучать мягко, но условие настоящее.']]],
+['Манипуляции','«Я такого не говорил. Ты всё придумываешь, у тебя с памятью плохо». Так бывает постоянно.',[['Твою память ставят под сомнение, чтобы уйти от ответа',2,'Ответ: «Я помню иначе». Полезно записывать договорённости. Один раз забыть может каждый, важна повторяемость.'],['Обычная забывчивость',1,'Один раз возможно. Но здесь это постоянно и с ударом по тебе.'],['Забота о твоём здоровье',0,'Забота не звучит как обвинение.']]],
+['Манипуляции','«Решай прямо сейчас, завтра будет поздно. И никому не говори».',[['Выгодный шанс',0,'Настоящее хорошее предложение переживёт ночь и вопрос другу.'],['Человек просто торопится',1,'Спешка бывает, но просьба о тайне меняет дело.'],['Спешка и тайна, чтобы ты не успел подумать',2,'Ответ: «Я не решаю за один день. Если надо сейчас, то нет».']]],
+['Манипуляции','«После всего, что я для тебя сделал, ты не можешь помочь?»',[['Помощь превращают в долг',2,'Ответ: «Я благодарен тебе. В этот раз помочь не могу».'],['Честная просьба',1,'Просьба есть, но отказаться от неё без вины не дают.'],['Угроза',0,'Угрозы тут нет, давят виной.']]],
+['Манипуляции','«Мне было обидно, когда ты не пришёл. В следующий раз предупреди, пожалуйста».',[['Давление на вину',0,'Здесь нет условий и унижения. Человек говорит о чувстве и просит.'],['Это не манипуляция, а честный разговор',2,'Ответ: «Понимаю, прости. В следующий раз напишу». Не каждое неприятное слово является манипуляцией.'],['Попытка управлять тобой',0,'Просьбу можно обсудить, значит, тебя не прижимают.']]],
+['Манипуляции','«Твои друзья тебя не ценят. Тебе нужен только я».',[['Отрезают от близких',2,'Ответ: «Друзья для меня важны, я буду с ними видеться». Если это повторяется, расскажи близкому.'],['Забота',1,'О плохом друге скажут с примерами, но не потребуют остаться одному.'],['Комплимент',0,'Приятное слово тут прикрывает изоляцию.']]]];
+// Лестница смелости: от лёгкого к трудному
+const BRAVE=['Посмотри человеку в глаза и кивни при встрече','Скажи продавцу «здравствуйте» и «хорошего дня» чуть громче обычного','Спроси у прохожего дорогу или время','Напиши другу первым: «Вспомнил тебя, как ты?»','Сделай искренний комплимент поступку: «Классно объяснил»','Задай один вопрос в общем разговоре','Скажи своё мнение, когда оно отличается: «А мне ближе другое»','Поговори с малознакомым человеком две минуты','Откажи в мелочи спокойно и без оправданий','Расскажи в компании короткую историю из своей недели','Позови кого-то на кофе или прогулку','Первым заговори с человеком, который тебе интересен'];
+const SIGNS=['Тебе часто внушают вину','Тебя торопят с решением','Просят держать в тайне','Отрицают то, что было','Отдаляют от друзей и семьи','После «нет» наказывают молчанием','Унижают и говорят «это шутка»','Угрожают или контролируют телефон и деньги'];
+const INF=['Сон','Еда','Деньги','Учёба или работа','Соцсети','Семья','Друзья','Девушка','Здоровье','Спорт','Отдых'];
+const GOOD=[0,1,2,0,1,2,0]; // верный вариант в каждом SHIFT
+const TOPICS=[['Что хорошего случилось у тебя на этой неделе?','А что в этом было самым приятным?'],['Чему ты сейчас учишься или хочешь научиться?','Что тебя к этому подтолкнуло?'],['Какой фильм ты можешь пересматривать?','Какая сцена любимая?'],['Если бы завтра был свободный день без дел, как бы ты его провёл?','А когда такой был в последний раз?'],['Какая песня у тебя сейчас на повторе?','С чем она у тебя связана?'],['Какое место в твоём городе ты бы показал гостю?','Почему именно оно?'],['Кем ты хотел стать в детстве?','Что от этого осталось сейчас?'],['Какой совет тебе по-настоящему помог?','Кто его дал?'],['Что ты готовишь лучше всего?','Кто научил?'],['Куда бы ты поехал, если бы билет был бесплатным?','Что бы сделал там первым?'],['Что в последнее время тебя рассмешило?','Покажешь?'],['Какая привычка тебе реально помогает?','Как удалось её удержать?'],['Что люди часто неправильно о тебе думают?','А как на самом деле?'],['Какой навык ты бы хотел получить за одну ночь?','Что сделал бы с ним утром?']];
+const CARDS=[['Мини-вызов','Сегодня в одном разговоре задай два вопроса подряд, прежде чем рассказать о себе.'],['Вопрос себе','За что ты можешь сказать себе спасибо за последние сутки?'],['Факт','Пауза в разговоре на пару секунд почти всегда кажется длиннее тому, кто волнуется.'],['Мини-вызов','Убери телефон на 20 минут и сделай одно дело, которое откладываешь.'],['Фраза дня','«Расскажи подробнее». Два слова, которые спасают почти любой разговор.'],['Вопрос себе','Какой поступок сегодня сделал бы человек, которым ты хочешь стать?'],['Мини-вызов','Напиши одному человеку, что ты в нём ценишь.'],['Деньги','Посмотри на последнюю покупку. Купил бы ты её снова?'],['Фраза дня','«Мне надо подумать, отвечу завтра». Так можно отвечать на любую просьбу.'],['Мини-вызов','Выйди на 10 минут без наушников и найди три вещи, которых раньше не замечал.'],['Вопрос себе','После общения с кем у тебя больше сил? Напиши этому человеку.'],['Факт','Запоминается лучше то, что пробуешь вспомнить сам, а не просто перечитываешь.'],['Мини-вызов','Запомни имя нового человека и назови его один раз в разговоре.'],['Фраза дня','«Я не знаю, расскажи». Уверенный человек может так сказать.']];
+// Аяты: перевод смыслов Э. Кулиева дословно. Хадисы: краткий пересказ, номера сверены
+const AYAT=[['За каждой тягостью наступает облегчение','Коран, 94:6','Вспомни одну трудность, которая уже прошла.'],
+['Пророк ﷺ услышал, как человека упрекают за стеснительность, и сказал: «Оставь его, ведь хая (стыдливость) от веры»','аль-Бухари, 24 и 6118','Твоя скромность не дефект. Учись говорить, не теряя её.'],
+['По милости Аллаха ты был мягок по отношению к ним. А ведь если бы ты был грубым и жестокосердным, то они непременно покинули бы тебя','Коран, 3:159','Сегодня в одном споре ответь мягче, чем хочется.'],
+['Улыбка в лицо брату является милостыней','ат-Тирмизи, 1956','Улыбнись первым тому, с кем здороваешься.'],
+['Аллах не меняет положения людей, пока они не изменят самих себя','Коран, 13:11','Выбери одно маленькое изменение на сегодня.'],
+['Самые любимые Аллахом дела постоянные, даже если их мало','аль-Бухари, 6465','Сделай мало, но сделай сегодня.'],
+['Силён не тот, кто побеждает людей, а тот, кто владеет собой в гневе','аль-Бухари, 6114','Разозлился? Помолчи десять секунд, потом говори.'],
+['Оттолкни зло тем, что лучше, и тогда тот, с кем ты враждуешь, станет для тебя словно близкий любящий родственник','Коран, 41:34','На грубость ответь спокойно. Терпеть вред при этом не обязан.'],
+['Кто верует в Аллаха и Последний день, пусть говорит благое или молчит','аль-Бухари, 6475','Молчание тоже хороший ответ. Не каждую паузу надо заполнять.'],
+['Разве не поминанием Аллаха утешаются сердца','Коран, 13:28','Найди пять тихих минут для зикра.'],
+['Избегайте многих предположений, ибо некоторые предположения являются грехом','Коран, 49:12','Не додумывай за человека. Спроси его.'],
+['Если вы будете благодарны, то Я одарю вас еще большим','Коран, 14:7','Назови три вещи, за которые благодарен.'],
+['Если человек любит своего брата, пусть скажет ему об этом','Абу Дауд, 5124','Скажи другу, что ценишь его.'],
+['Когда они делают пожертвования, то не излишествуют и не скупятся, а придерживаются середины между этими крайностями','Коран, 25:67','Проверь вчерашние траты: где была середина?']];
+// город: широта, долгота, часовой пояс, метод по умолчанию
+const CITY={'Бишкек':[42.87,74.59,'Asia/Bishkek','g'],'Ош':[40.53,72.80,'Asia/Bishkek','g'],'Джалал-Абад':[40.93,73.00,'Asia/Bishkek','g'],'Каракол':[42.49,78.39,'Asia/Bishkek','g'],'Алматы':[43.24,76.89,'Asia/Almaty','k'],'Астана':[51.17,71.45,'Asia/Almaty','k'],'Шымкент':[42.32,69.59,'Asia/Almaty','k'],'Ташкент':[41.30,69.24,'Asia/Tashkent','k'],'Самарканд':[39.65,66.96,'Asia/Samarkand','k'],'Фергана':[40.38,71.79,'Asia/Tashkent','k'],'Душанбе':[38.56,68.79,'Asia/Dushanbe','k'],'Худжанд':[40.28,69.62,'Asia/Dushanbe','k'],'Баку':[40.41,49.87,'Asia/Baku','w'],'Москва':[55.76,37.62,'Europe/Moscow','r'],'Санкт-Петербург':[59.94,30.31,'Europe/Moscow','r'],'Казань':[55.80,49.11,'Europe/Moscow','r'],'Уфа':[54.74,55.97,'Asia/Yekaterinburg','r'],'Екатеринбург':[56.84,60.61,'Asia/Yekaterinburg','r'],'Челябинск':[55.16,61.40,'Asia/Yekaterinburg','r'],'Тюмень':[57.15,65.53,'Asia/Yekaterinburg','r'],'Новосибирск':[55.03,82.92,'Asia/Novosibirsk','r'],'Красноярск':[56.01,92.87,'Asia/Krasnoyarsk','r'],'Самара':[53.20,50.15,'Europe/Samara','r'],'Нижний Новгород':[56.33,44.00,'Europe/Moscow','r'],'Краснодар':[45.04,38.98,'Europe/Moscow','r'],'Ростов-на-Дону':[47.24,39.70,'Europe/Moscow','r'],'Астрахань':[46.35,48.04,'Europe/Astrakhan','r'],'Махачкала':[42.98,47.50,'Europe/Moscow','r'],'Грозный':[43.32,45.70,'Europe/Moscow','r'],'Стамбул':[41.01,28.98,'Europe/Istanbul','t'],'Анкара':[39.93,32.86,'Europe/Istanbul','t'],'Дубай':[25.20,55.27,'Asia/Dubai','w'],'Берлин':[52.52,13.40,'Europe/Berlin','w'],'Лондон':[51.51,-0.13,'Europe/London','w']};
+const METH={g:'Как у муфтията Кыргызстана',k:'Фаджр 15°, Иша 15°',r:'Фаджр 16°, Иша 15°',w:'Фаджр 18°, Иша 17°',t:'Турция'};
+const PK=['fajr','dhuhr','asr','maghrib','isha'];
+const PRAY=['Фаджр','Зухр','Аср','Магриб','Иша'];
+const MAGNET=[['Здоровайся первым и по имени','«Ассаляму алейкум, Тимур! Как ты?»'],['Слушай, чтобы понять','«Правильно понимаю, тебя задело, что не спросили?»'],['Помни мелочи','«Ты переживал за экзамен. Как прошло?»'],['Хвали поступок, а не внешность','«Ты спокойно объяснил, сразу стало понятно»'],['Помогай в малом','«Мне по пути, давай донесу»'],['Не говори плохо о тех, кого нет рядом','«Давай лучше у него самого спросим»'],['Держи слово','Обещай меньше, делай точно']];
+const MARKS=[[1,'Фундамент'],[3,'Первый разгон'],[7,'Неделя силы'],[14,'Крепкие стены'],[30,'Высотка'],[60,'Виден весь город'],[100,'Стержень']];
+const RULES=['Если тревожно, сначала 2 минуты дыхания, потом покупки','Незапланированную покупку откладываю на сутки','В день дохода сразу откладываю 10%','Раз в неделю первым пишу другу','В ссоре говорю «мне неприятно, когда…» вместо «ты вечно»'];
+const STEPS=[['h','Голова','Тренировка и сдвиг мышления',5,'mind'],['s','Состояние','Понять, что чувствуешь',3,'state'],['m','Деньги','Записать траты за день',2,'money'],['p','Люди','Шаг смелости или одна ситуация',3,'people']];
+const GAMES=[['num','Память','Запомни число и повтори'],['col','Внимание','Выбери цвет букв, а не слово'],['ser','Логика','Продолжи ряд чисел']];
+
+// ---------- Данные ----------
+const KEY='sterzhen.v1',DK='sterzhen.draft';
+const $=i=>document.getElementById(i),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const key=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const dt=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)},add=(k,n)=>{const d=dt(k);d.setDate(d.getDate()+n);return key(d)};
+const gap=(a,b)=>Math.round((dt(b)-dt(a))/864e5),isDay=k=>/^\d{4}-\d\d-\d\d$/.test(k)&&key(dt(k))===k;
+const num=x=>{const n=parseFloat(String(x??'').replace(/[\s\u00a0]/g,'').replace(',','.'));return Number.isFinite(n)&&n>=0?Math.round(n*100)/100:0};
+const fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2}),mon=n=>fmt(n)+'\u00a0'+esc(S.cur);
+const plural=(n,a,b,c)=>n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const str=(x,n=3000)=>typeof x=='string'?x.slice(0,n):'',arr=x=>Array.isArray(x)?x.filter(y=>y&&typeof y=='object'):[],obj=x=>x&&typeof x=='object'&&!Array.isArray(x)?x:{};
+function clean(o){o=obj(o);const g=obj(o.goal),L=obj(o.limits),f=obj(o.flags);
+ return{v:1,ready:!!o.ready,start:isDay(o.start)?o.start:key(),cur:CUR.includes(o.cur)?o.cur:'₽',budget:num(o.budget),goal:{name:str(g.name,80),target:num(g.target),had:num(g.had)},
+ limits:Object.fromEntries(CATS.map(c=>[c,num(L[c])]).filter(x=>x[1])),
+ flags:Object.fromEntries(Object.entries(f).filter(([k])=>isDay(k)).map(([k,v])=>[k,{h:!!obj(v).h,p:!!obj(v).p,no:!!obj(v).no,card:!!obj(v).card}])),
+ moods:arr(o.moods).filter(x=>isDay(x.d)).map(x=>({id:str(x.id,40)||uid(),d:x.d,t:str(x.t,5),e:(Array.isArray(x.e)?x.e:[]).filter(e=>EMO.includes(e)),n:Math.min(10,Math.max(1,num(x.n)||5)),why:str(x.why),w:(Array.isArray(x.w)?x.w:[]).map(w=>str(w,60)).filter(Boolean)})),
+ tx:arr(o.tx).filter(x=>isDay(x.d)&&num(x.a)).map(x=>({id:str(x.id,40)||uid(),d:x.d,k:['out','in','save'].includes(x.k)?x.k:'out',a:num(x.a),c:CATS.includes(x.c)?x.c:'Другое',note:str(x.note,200)})),
+ notes:arr(o.notes).filter(x=>isDay(x.d)).map(x=>({id:str(x.id,40)||uid(),d:x.d,k:str(x.k,40),x:str(x.x,8000)})),
+ lv:Math.min(BRAVE.length-1,Math.floor(num(o.lv))),brave:arr(o.brave).filter(x=>isDay(x.d)).map(x=>({d:x.d,i:Math.min(BRAVE.length-1,Math.floor(num(x.i)))})),pc:cleanPc(o.pc===undefined?{city:'Бишкек'}:obj(o.pc)),pr:Object.fromEntries(Object.entries(obj(o.pr)).filter(([k,v])=>isDay(k)&&Array.isArray(v)).map(([k,v])=>[k,v.filter(x=>PRAY.includes(x))])),best:{num:num(obj(o.best).num),col:num(obj(o.best).col),ser:num(obj(o.best).ser)},rule:str(o.rule,300)}}
+function cleanPc(c){return CITY[c.city]?{city:c.city,m:METH[c.m]?c.m:CITY[c.city][3],asr:c.asr=='s'?'s':'h',off:PK.map((_,i)=>Math.max(-60,Math.min(60,Math.trunc(Number(Array.isArray(c.off)?c.off[i]:0))||0)))}:null}
+const isEnc=o=>obj(o).enc===1&&['salt','iv','data'].every(k=>typeof o[k]=='string');
+let lost=false,S,D={},BOX=null,copyText='';
+try{BOX=JSON.parse(localStorage.getItem(KEY)||'{}');S=clean(isEnc(BOX)?{}:BOX)}catch{S=clean({});lost=true;try{const x=localStorage.getItem(KEY);if(x)localStorage.setItem(KEY+'.bad',x)}catch{}}
+try{D=obj(JSON.parse(localStorage.getItem(DK)||'{}'))}catch{}
+// Код входа: ключ из PBKDF2, записи шифрует AES-GCM. Сам код нигде не хранится
+const IT=600000,b64=u=>{let t='';new Uint8Array(u).forEach(x=>t+=String.fromCharCode(x));return btoa(t)},unb=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const derive=async(code,salt)=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:IT},await crypto.subtle.importKey('raw',new TextEncoder().encode(code.normalize('NFC')),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+const seal=async(k,salt,text)=>{const iv=crypto.getRandomValues(new Uint8Array(12));return JSON.stringify({enc:1,salt,iv:b64(iv),data:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(text)))})};
+const open=async(k,o)=>JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb(o.iv)},k,unb(o.data))));
+let K=null,salt='',locked=isEnc(BOX),queue=Promise.resolve();
+const save=()=>{if(locked)return;const text=JSON.stringify(S),k=K,sl=salt;
+ if(!k){try{localStorage.setItem(KEY,text);lost=false}catch{lost=true}return}
+ queue=queue.then(async()=>{const x=await seal(k,sl,text);if(K&&K!==k)return;localStorage.setItem(KEY,x);lost=false}).catch(()=>{lost=true});return queue};
+// с кодом черновики живут только в памяти, чтобы не лежать открытым текстом
+const draft=()=>{try{if(K||locked)localStorage.removeItem(DK);else localStorage.setItem(DK,JSON.stringify(D))}catch{}};
+async function lock(){if(!K)return;await queue;K=null;locked=true;S=clean({});D={};undo=null;copyText='';$('toast').hidden=true;G=null;clearTimeout(timer);route()}
+// вторая вкладка не должна затирать данные первой
+addEventListener('storage',e=>{if(e.key!=KEY||!e.newValue||locked)return;let o;try{o=JSON.parse(e.newValue)}catch{return}const show=()=>{if(!G&&!ex)render()};
+ if(!isEnc(o)){K=null;S=clean(o);show()}else if(K&&o.salt==salt)open(K,o).then(x=>{if(!locked){S=clean(x);show()}}).catch(()=>{});else{K=null;locked=true;S=clean({});D={};route()}});
+const flag=(k,d=key())=>{(S.flags[d]??={})[k]=true;save()};
+const done=(d,k)=>k=='s'?S.moods.some(x=>x.d==d):k=='m'?!!S.flags[d]?.no||S.tx.some(x=>x.d==d):!!S.flags[d]?.[k];
+const any=d=>STEPS.some(s=>done(d,s[0]));
+const first=()=>[S.start,...S.tx.map(x=>x.d),...S.moods.map(x=>x.d),...Object.keys(S.flags)].sort()[0];
+const sum=f=>S.tx.filter(f).reduce((a,x)=>a+x.a,0);
+const val=k=>esc(D[k]),field=(k,l,o='')=>`<label>${l}<input id="f-${k}" data-d="${k}" value="${val(k)}" ${o}></label>`,area=(k,l,o='')=>`<label>${l}<textarea id="f-${k}" data-d="${k}" ${o}>${val(k)}</textarea></label>`;
+const chips=(list,on,a)=>`<div class="chips">${list.map(x=>`<button data-a="${a}" data-v="${esc(x)}" aria-pressed="${on(x)}">${esc(x)}</button>`).join('')}</div>`;
+const nice=d=>d==key()?'Сегодня':d==add(key(),-1)?'Вчера':dt(d).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+const dayNo=()=>Math.max(0,gap('2026-01-01',key()));
+
+// ---------- Экраны ----------
+let G=null,timer=0,ex='',help=false,money='',pi=null,pick=null,own=false,shiftPick=null,wkOff=0,wipe=false,backup=false,signs=[],zk=false,news=null,topic=null;
+const V={
+today(){const t=key(),f=first(),n=gap(f,t)+1,list=Array.from({length:Math.min(n,12)},(_,i)=>add(t,-i));
+ const total=Array.from({length:n},(_,i)=>add(f,i)).filter(any).length,left=STEPS.filter(s=>!done(t,s[0])),mins=left.reduce((a,s)=>a+s[3],0);
+ return `<div class="row"><h1>Сегодня</h1><button data-a="nav" data-v="setup">Настройки</button></div>
+ <p class="dim">${left.length?`Осталось ${left.length} ${plural(left.length,'шаг','шага','шагов')}, примерно ${mins} ${plural(mins,'минута','минуты','минут')}`:'Все четыре шага закрыты. Отдыхай.'}</p>
+ <div class="hero"><div class="tw" role="img" aria-label="Башня: ${total} активных дней">${list.map((d,i)=>i&&!any(d)?'<div class="fl miss"></div>':`<div class="fl ${i?'':'now'}">${STEPS.map(s=>`<i class="${s[0]} ${done(d,s[0])?'on':''}"></i>`).join('')}</div>`).join('')}</div>
+ <div><div class="num">${total}</div><h3>${plural(total,'этаж','этажа','этажей')} в башне</h3><p class="dim sm">Любой шаг за день строит этаж. Пропуск ничего не обнуляет.</p></div></div>
+ ${(()=>{const c=CARDS[dayNo()%CARDS.length],nx=MARKS.find(x=>x[0]>total),hv=MARKS.filter(x=>x[0]<=total).at(-1);return `<p>${hv?`Уровень: <b>${hv[1]}</b>. `:''}${nx?`До «${nx[1]}» ${nx[0]-total} ${plural(nx[0]-total,'этаж','этажа','этажей')}.`:'Все уровни пройдены.'}</p>${S.flags[t]?.card?`<div class="box"><p class="dim sm">Карточка дня: ${c[0].toLowerCase()}</p><h3 style="font-size:20px">${c[1]}</h3><p class="dim sm">Завтра будет новая.</p></div>`:'<button class="go" data-a="card">Открыть карточку дня</button>'}<button class="st" data-a="nav" data-v="talk"><span><b>О чём говорить сегодня</b><small>${news?esc(news.items[0].t):'Новости, темы и советы для разговора'}</small></span><em>Открыть</em></button><button class="st" data-a="nav" data-v="islam"><span><b>Ислам</b><small>${(n=>n?`${PRAY[n.i]} в ${n.at}, через ${n.left}`:'Время намаза, аят дня, дуа, закят')(nextPray())}</small></span><em>Открыть</em></button>`})()}
+ ${S.rule?`<div class="box"><p class="dim sm">Правило недели</p><h3>${esc(S.rule)}</h3></div>`:''}
+ ${STEPS.map(s=>`<button class="st ${s[0]} ${done(t,s[0])?'ok':''}" data-a="nav" data-v="${s[4]}"><i>${done(t,s[0])?'<svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3.5" fill="none" stroke="#131318" stroke-width="2.4"/></svg>':''}</i><span><b>${s[1]}</b><small>${s[2]}</small></span><em>${done(t,s[0])?'Готово':s[3]+' мин'}</em></button>`).join('')}
+ ${left.length?`<button class="go ${left[0][0]}" data-a="nav" data-v="${left[0][4]}">${left.length==4?'Начать':'Продолжить'}: ${left[0][1].toLowerCase()}</button>`:''}`},
+
+mind(){if(G)return game();const q=SHIFT[dayNo()%SHIFT.length],td=GAMES[dayNo()%3];
+ return `<h1>Голова</h1><p class="dim">Тренировка дня: ${td[1].toLowerCase()}. Можно выбрать и другую.</p>
+ ${[td,...GAMES.filter(g=>g!=td)].map((g,i)=>`<div class="box row"><div class="f"><h3>${g[1]}</h3><p class="dim sm">${g[2]}${S.best[g[0]]?`. Рекорд: ${S.best[g[0]]}`:''}</p></div><button data-a="game" data-v="${g[0]}" ${i?'':'style="background:var(--c);color:#131318;font-weight:800"'}>Играть</button></div>`).join('')}
+ <p class="dim sm">Игры тренируют в первую очередь сам навык игры. Для головы не меньше важны сон, движение и учёба.</p>
+ <h2>Сдвиг мышления</h2><p>Мысль: «${q[0]}». Чем её заменить?</p>
+ ${q[1].map((x,i)=>`<button class="op ${shiftPick==i?'pick':''}" data-a="shift" data-v="${i}">${x}</button>`).join('')}
+ ${shiftPick!=null?`<div class="box" role="status"><h3>${shiftPick==GOOD[dayNo()%SHIFT.length]?'Да, эта мысль помогает действовать':'Эта мысль оставит тебя на месте. Попробуй другую'}</h3><p>${q[2]}</p></div>`:''}`},
+
+state(){if(ex=='air')return air();if(ex=='cbt')return `<h1>Разбор мысли</h1><p class="dim">Проверь мысль, как будто её сказал друг.</p>${area('c1','Какая мысль мучает?')}${area('c2','Какие факты за неё?')}${area('c3','Какие факты против?')}${area('c4','Более честная мысль')}<button class="go" data-a="cbt">Сохранить разбор</button><button class="ln" data-a="ex" data-v="">Назад</button>`;
+ const e=D.e||[],n=D.n||5,last=S.moods.filter(x=>x.d==key()).at(-1),hard=last&&last.e.some(x=>HARD.includes(x));
+ return `<h1>Что сейчас внутри?</h1><p class="dim">Выбери одно или несколько</p>${chips(EMO,x=>e.includes(x),'emo')}
+ <label>Насколько сильно: <span id="nv">${n}</span> из 10<input type="range" id="f-n" data-d="n" min="1" max="10" value="${n}"></label>${area('why','Из-за чего? <span class="dim" style="font-weight:400">можно пропустить</span>','placeholder="Что случилось и о чём думаешь"')}
+ <h3>Кто или что повлияло?</h3>${chips(INF,x=>(D.w||[]).includes(x),'inf')}${field('w2','Или своё','maxlength="60" placeholder="Имя или причина"')}<button class="go" data-a="mood">Записать</button>
+ ${last?`<div class="box" role="status"><h3>${hard?'Записал. Попробуй одно упражнение':'Записал. Что помогло так себя чувствовать?'}</h3><p class="dim">${hard?(last.e.includes('Усталость')?'Если дело в усталости, сон и еда важнее любых техник.':'Чувство не нужно прогонять. Достаточно дать ему немного места.'):'Запомни это и повтори завтра.'}</p></div>`:''}
+ <h2>Упражнения</h2><div class="two"><button data-a="ex" data-v="air">Дыхание, 2 мин</button><button data-a="ex" data-v="cbt">Разбор мысли</button></div>
+ <button class="ln" data-a="help">Мне совсем тяжело</button>
+ ${help||last&&last.n>=9&&hard?`<div class="box"><h3>Не оставайся с этим один на один</h3><p>Напиши или позвони близкому: «Мне плохо, побудь со мной на связи».</p><p>Если есть мысли навредить себе или опасность рядом, звони <a href="tel:112">112</a>. В некоторых странах номер другой.</p><p>Бесплатные линии поддержки по странам: <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a></p></div>`:''}
+ ${S.moods.length||S.notes.length?`<h2>Последние записи</h2>${[...S.moods.map(x=>({...x,z:'moods',ti:x.e.join(', ')+`, ${x.n} из 10`,tx:[x.w.length?'Повлияло: '+x.w.join(', '):'',x.why].filter(Boolean).join('\n')})),...S.notes.map(x=>({...x,z:'notes',ti:x.k,tx:x.x}))].sort((a,b)=>b.d.localeCompare(a.d)||b.id.localeCompare(a.id)).slice(0,20).map(x=>`<div class="tx"><div><b style="white-space:normal">${esc(x.ti)}</b><br><span class="dim sm">${nice(x.d)} ${esc(x.t)}</span>${x.tx?`<p class="sm" style="white-space:pre-line">${esc(x.tx)}</p>`:''}</div><button class="x" data-a="del" data-z="${x.z}" data-v="${esc(x.id)}" aria-label="Удалить запись">×</button></div>`).join('')}`:''}
+ <p class="dim sm">Приложение помогает с привычками, но не заменяет психолога или врача.</p>`},
+
+money(){const t=key(),m=t.slice(0,7),end=new Date(dt(t).getFullYear(),dt(t).getMonth()+1,0).getDate(),left=end-dt(t).getDate()+1;
+ const out=sum(x=>x.k=='out'&&x.d.startsWith(m)&&x.d<=t),now=sum(x=>x.k=='out'&&x.d==t),can=(S.budget-(out-now))/left-now,rest=S.budget-out;
+ const k=D.k||'out',saved=S.goal.had+sum(x=>x.k=='save'),les=LESSONS[dayNo()%LESSONS.length],by=CATS.map(c=>[c,sum(x=>x.k=='out'&&x.c==c&&x.d.startsWith(m)),S.limits[c]||0]).filter(x=>x[1]||x[2]),mx=Math.max(...by.map(x=>x[1]),1);
+ return `<h1>Деньги</h1>${S.budget?`<p class="dim">${can>=0?'Можно потратить сегодня':'Сегодня сверх плана на'}</p><div class="big" ${can<0?'style="color:var(--s)"':''}>${mon(Math.floor(Math.abs(can)))}</div><p class="dim">${rest>=0?`До конца месяца осталось ${mon(rest)}`:`Бюджет месяца превышен на ${mon(-rest)}`}</p>`:`<p class="dim">Задай бюджет на месяц, и здесь появится сумма на день.</p><button data-a="nav" data-v="setup">Задать бюджет</button>`}
+ <div class="box"><div class="chips">${[['out','Трата'],['in','Доход'],['save','Отложить']].map(x=>`<button data-a="kind" data-v="${x[0]}" aria-pressed="${k==x[0]}">${x[1]}</button>`).join('')}</div>
+ ${field('a','Сумма, '+esc(S.cur),'inputmode="decimal" autocomplete="off" placeholder="0"')}${k=='out'?chips(CATS,x=>(D.c||'Еда')==x,'cat'):''}
+ <div class="two">${field('note','Заметка','maxlength="200"')}<label>День<input type="date" id="f-d" data-d="d" max="${t}" value="${val('d')||t}"></label></div>
+ <p id="err" role="alert" style="color:var(--s)"></p><button class="go" data-a="tx">${{out:'Добавить трату',in:'Добавить доход',save:'Отложить'}[k]}</button>${done(t,'m')?'':'<button class="ln" data-a="none">Сегодня трат не было</button>'}</div>
+ ${S.goal.target?`<h2>${esc(S.goal.name||'Моя цель')}</h2><div class="row"><span>${mon(saved)} из ${mon(S.goal.target)}</span><b>${Math.floor(saved/S.goal.target*100)}%</b></div><div class="bar"><i style="width:${Math.min(100,saved/S.goal.target*100)}%"></i></div>`:''}
+ ${by.length?`<h2>Траты за месяц: ${mon(out)}</h2>${by.map(x=>`<div class="row"><span>${x[0]}</span><span><b>${mon(x[1])}</b>${x[2]?` <span class="dim">из ${mon(x[2])}</span>`:''}</span></div><div class="bar ${x[2]&&x[1]>x[2]?'s':''}"><i style="width:${Math.min(100,x[1]/(x[2]||mx)*100)}%"></i></div>`).join('')}`:''}
+ <div class="box"><p class="dim sm">Урок дня</p><h3>${les[0]}</h3><p>${les[1]}</p><p><b>Сделай:</b> ${les[2]}</p></div>
+ ${S.tx.length?`<h2>Записи</h2>${[...S.tx].sort((a,b)=>b.d.localeCompare(a.d)||b.id.localeCompare(a.id)).slice(0,money?500:12).map(x=>`<div class="tx"><div>${x.k=='out'?x.c:x.k=='in'?'Доход':'В накопления'}<br><span class="dim sm">${nice(x.d)}${x.note?', '+esc(x.note):''}</span></div><b>${x.k=='in'?'+':x.k=='out'?'−':''}${mon(x.a)}</b><button class="x" data-a="del" data-z="tx" data-v="${esc(x.id)}" aria-label="Удалить запись">×</button></div>`).join('')}${S.tx.length>12&&!money?'<button class="ln" data-a="all">Показать больше</button>':''}`:''}`},
+
+people(){pi??=dayNo()%SIT.length;const q=SIT[pi],r=pi%3,o=q[2].map((_,i)=>q[2][(i+r)%3]);
+ const mn=q[0]=='Манипуляции',bd=S.brave.find(x=>x.d==key());
+ return `<h1>Люди</h1><div class="box"><p class="dim sm">Шаг смелости${S.brave.length?`, уже сделано: ${S.brave.length}`:''}</p><h3 style="font-size:20px">${BRAVE[bd?bd.i:S.lv]}</h3>${bd?'<p>Сделано. Следующий шаг завтра, на сегодня хватит.</p>':`<p class="dim">Волноваться нормально. Смелость растёт от маленьких повторов, быть громким не обязательно.</p><button class="go" data-a="brave">Я сделал</button><div class="row">${S.lv?'<button class="ln" data-a="easy">Полегче</button>':'<span></span>'}${S.lv<BRAVE.length-1?'<button class="ln" data-a="hard">Посложнее</button>':''}</div>`}</div><h2>Ситуация</h2>${chips(['Девушки','Друзья','Харизма','Манипуляции'],x=>x==q[0],'who')}<div class="box"><h3 style="font-size:20px">${q[1]}</h3></div><p class="dim">${mn?'Что здесь происходит?':'Что ответишь или сделаешь?'}</p>
+ ${o.map((x,i)=>`<button class="op ${pick==i?'pick':''}" data-a="pick" data-v="${i}">${x[0]}${pick!=null?`<small><b>${(mn?['Не похоже.','Близко.','Верно.']:['Лучше не надо.','Можно точнее.','Хороший вариант.'])[x[1]]}</b> ${x[2]}</small>`:''}</button>`).join('')}
+ ${pick!=null?`<h2>А как скажешь ты?</h2>${area('own','Своими словами')}<button class="go" data-a="own">Сохранить мой ответ</button>
+ ${own?'<div class="box" role="status"><h3>Записал. Проверь свой ответ</h3><p>Есть ли в нём факт без «вечно» и «никогда»?</p><p>Понятно ли, что чувствуешь или чего хочешь?</p><p>Может ли человек спокойно сказать «нет»?</p><p class="dim sm">Ответ лежит в «Состоянии», в последних записях.</p></div>':''}<button class="ln" data-a="next">Ещё ситуация</button>`:''}
+ <h2>Проверить отношения</h2><p class="dim">Вспомни одного человека и отметь, что повторяется. Отметки не сохраняются.</p>${chips(SIGNS,x=>signs.includes(x),'sign')}${signs.length?`<div class="box" role="status">${signs.includes(SIGNS[7])?'<h3>Угрозы и контроль опасны сами по себе</h3><p>Не разбирайся один. Расскажи тому, кому доверяешь. Если есть опасность, звони <a href="tel:112">112</a>.</p>':signs.length<3?'<h3>Повод поговорить, но не приговор</h3><p>Скажи прямо: «Мне неприятно, когда ты так делаешь. Давай иначе». Смотри, что изменится.</p>':'<h3>Похоже на систему давления</h3><p>Не решай ничего сразу, держи связь с близкими и обсуди это с человеком со стороны. Реакция на твоё спокойное «нет» многое покажет.</p>'}<p class="dim sm">По словам нельзя точно узнать намерение. Смотри на повторы и на то, уважают ли твой отказ.</p></div>`:''}`},
+
+talk(){topic??=dayNo()%TOPICS.length;const q=TOPICS[topic],old=news?gap(news.date,key()):0;
+ return `<h1>О чём говорить</h1><div class="box"><p class="dim sm">Тема для разговора</p><h3 style="font-size:22px">${q[0]}</h3><p class="dim">Потом спроси: «${q[1]}»</p><button data-a="topic">Другая тема</button></div>
+ <h2>Что в мире</h2>${news?`<p class="dim">Подборка за ${dt(news.date).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}${old>1?'. Она уже не свежая, проверь новости у источников':''}</p>${news.items.map(x=>`<div class="box"><h3>${esc(x.t)}</h3><p>${esc(x.x)}</p>${x.q?`<p><b>Спроси:</b> «${esc(x.q)}»</p>`:'<p class="dim">Тема тяжёлая и может быть личной. Не начинай с неё знакомство.</p>'}<p class="sm"><a href="${esc(x.u)}" target="_blank" rel="noopener">Источник: ${esc(x.s)}</a></p></div>`).join('')}`:'<p class="dim">Новости не загрузились. Темы и советы работают и без них.</p>'}
+ <p class="dim sm">Знать всё первым не нужно. Двух новостей хватит, а фраза «Не слышал, расскажи» часто работает лучше.</p>
+ <h2>Как притягивать людей</h2><p>К человеку тянутся, когда рядом с ним спокойно и чувствуешь себя важным. Возьми одну привычку на неделю.</p>${MAGNET.map(x=>`<div class="tx"><div><b style="white-space:normal">${x[0]}</b><p class="dim" style="margin:3px 0">${x[1]}</p></div></div>`).join('')}<p class="dim sm">Нравиться всем не нужно. Если ради внимания приходится терять себя, это не твои люди.</p>
+ <h2>Как поддержать разговор</h2><div class="box"><p><b>Зацепись за слово.</b> «Ездил к брату в другой город». Спроси: «А брат там давно?»</p><p><b>Вопрос, потом своё.</b> Спросил, выслушал, добавил одну фразу о себе.</p><p><b>Назови чувство.</b> «Похоже, ты этим гордишься».</p><p><b>Вернись назад.</b> «Ты говорил про экзамен. Как прошло?»</p></div>
+ <h2>Нужно ли его поддерживать?</h2><p>Не всегда. Разговор держат двое, и тишина бывает нормальной.</p>
+ <div class="two"><div class="box m"><h3 style="color:var(--c)">Продолжай</h3><p>Тебе задают вопросы</p><p>Отвечают подробно</p><p>Вам обоим легко</p></div><div class="box s"><h3 style="color:var(--c)">Заканчивай</h3><p>Ответы в одно слово</p><p>Смотрят в телефон или на выход</p><p>Тебя унижают или ты устал</p></div></div>
+ <div class="box"><h3>Как закончить тепло</h3><p>«Рад был поговорить, мне пора. Увидимся!»</p><p>«Пойду отдохну, напишу тебе завтра».</p></div>
+ ${done(key(),'p')?'<p class="dim">Шаг «Люди» на сегодня закрыт.</p>':'<button class="go p" data-a="talked">Я сегодня с кем-то поговорил</button>'}`},
+
+islam(){const t=key(),pr=S.pr[t]||[],q=AYAT[dayNo()%AYAT.length],z=num(D.zg)*85,w=Math.max(0,num(D.zm)-num(D.zd)),rm=ramadan(),hj=hijri(new Date());
+ return `<h1>Ислам</h1>${hj?`<p class="dim">${hj}</p>`:''}<div class="box"><h3 style="font-size:22px">${q[0]}</h3><p class="dim sm">${q[1]}</p><p><b>Сегодня:</b> ${q[2]}</p></div>
+ <h2>Намаз сегодня</h2>${prayBox(pr)}<p class="dim sm">${times()?.off?`${esc(S.pc.city)}: официальное расписание муфтията Кыргызстана на 2027 год, <a href="https://muftiyat.kg/ru/calendar/" target="_blank" rel="noopener">muftiyat.kg</a>.`:'Время рассчитано по солнцу и может отличаться на несколько минут. Сверь с расписанием своей мечети, особенно в пост.'}</p>
+ ${rm?`<div class="box"><h3>${rm[0]?`До Рамадана примерно ${rm[0]} ${plural(rm[0],'день','дня','дней')}`:'Идёт Рамадан'}</h3><p class="dim">${rm[0]?`Ожидается около ${rm[1]}. `:''}По расчётному календарю. Точный день объявят в твоей стране, возможна разница в день.</p></div>`:''}
+ <h2>Дуа от тревоги и лени</h2><div class="box"><p>О Аллах, прибегаю к Твоей защите от тревоги и печали, от слабости и лени, от трусости и скупости, от тяжести долга и от притеснения людей.</p><p class="dim sm">Перевод смысла. аль-Бухари, 6369</p></div>
+ <h2>Вера и чувства</h2><p>Тревога или грусть не значат, что у тебя слабая вера. Можно делать дуа и одновременно идти к врачу или психологу.</p>
+ <h2>Посчитать закят</h2><div class="box">${field('zg','Цена 1 грамма чистого золота, '+esc(S.cur),'inputmode="decimal" autocomplete="off"')}${field('zm','Деньги и накопления','inputmode="decimal" autocomplete="off"')}${field('zd','Долги, которые пора вернуть','inputmode="decimal" autocomplete="off"')}<button class="go" data-a="zakat">Посчитать</button>${zk?(z?`<div role="status"><h3 style="margin-top:16px">${w>=z?`Закят: ${mon(Math.round(w*2.5)/100)}`:'Нисаб пока не достигнут'}</h3><p class="dim">Нисаб: ${mon(z)}, это 85 г золота. Закят 2,5%, если сумма держится лунный год.</p></div>`:'<p role="alert">Напиши цену золота, без неё не найти нисаб.</p>'):''}<p class="dim sm">Расчёт приблизительный. Мнения о нисабе и долгах различаются, уточни у имама.</p></div>`},
+
+lock(){return `<h1>Стержень закрыт</h1><p class="dim">Записи зашифрованы. Введи свой код.</p><form data-f="unlock"><label>Код<input id="code" type="password" autocomplete="current-password"></label><p id="err" role="alert" style="color:var(--s)"></p><button class="go">Открыть</button></form><button class="ln" data-a="forgot">${wipe?'Удалить все записи навсегда? Нажми ещё раз':'Не помню код'}</button>${wipe?'<p class="dim sm">Восстановить код нельзя. Можно только стереть записи и начать заново или вернуть их из копии.</p>':''}`},
+
+week(){const mo=add(key(),-((dt(key()).getDay()+6)%7)+wkOff*7),ds=Array.from({length:7},(_,i)=>add(mo,i)),cnt=STEPS.map(s=>ds.filter(d=>done(d,s[0])).length),all=cnt.reduce((a,b)=>a+b),sp=sum(x=>x.k=='out'&&ds.includes(x.d));
+ return `<h1>${wkOff?'Неделя':'Твоя неделя'}</h1><div class="row"><button data-a="wk" data-v="-1" aria-label="Предыдущая неделя">←</button><span class="dim">${dt(mo).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})} – ${dt(ds[6]).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}</span><button data-a="wk" data-v="1" aria-label="Следующая неделя" ${wkOff?'':'disabled style="opacity:.35"'}>→</button></div>
+ <div class="wk">${ds.map((d,i)=>`<div>${STEPS.map(s=>`<i class="${s[0]} ${done(d,s[0])?'on':''}"></i>`).join('')}${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'][i]}</div>`).join('')}</div>
+ <p>Закрыто <b>${all} из 28</b> шагов. Потрачено <b>${mon(sp)}</b>.</p>
+ ${STEPS.map((s,i)=>`<div class="${s[0]}"><div class="row"><span>${s[1]}</span><b>${cnt[i]} из 7</b></div><div class="bar"><i style="width:${cnt[i]/7*100}%"></i></div></div>`).join('')}
+ <h2>Что заметно</h2><div class="box">${insight()}</div><h2>Кто и что влияет</h2>${influence()}
+ <h2>Одно правило на неделю</h2>${RULES.map(r=>`<button class="op ${S.rule==r?'pick':''}" data-a="rule" data-v="${esc(r)}">${r}</button>`).join('')}${field('rule','Или своё','maxlength="300"')}<button class="go" data-a="myrule">Взять своё правило</button>${S.rule?'<button class="ln" data-a="norule">Убрать правило</button>':''}`},
+
+setup(){const copy=copyText;
+ return `<h1>${S.ready?'Настройки':'Построим твой стержень'}</h1><p class="dim">${S.ready?'Деньги, цель и резервная копия':'Четыре коротких шага в день: голова, состояние, деньги, люди. Настрой деньги или оставь поля пустыми.'}</p>
+ <h2>Валюта</h2>${chips(CUR,x=>(D.cur||S.cur)==x,'cur')}
+ ${field('budget','Сколько можно тратить в месяц','inputmode="decimal" autocomplete="off"')}<p class="dim sm">Сначала вычти из дохода то, что хочешь откладывать.</p>
+ <h2>Цель</h2>${field('gn','На что копишь','maxlength="80" placeholder="Например, подушка на 3 месяца"')}<div class="two">${field('gt','Нужно','inputmode="decimal" autocomplete="off"')}${field('gh','Уже есть','inputmode="decimal" autocomplete="off"')}</div>
+ <details><summary style="padding:12px 0;cursor:pointer;font-weight:600">Лимиты по категориям</summary><div class="two">${CATS.map((c,i)=>field('l'+i,c,'inputmode="decimal" autocomplete="off"')).join('')}</div></details>
+ <button class="go" data-a="setup">${S.ready?'Сохранить':'Начать первый день'}</button>
+ ${S.ready?`<h2>Защита</h2>${K?'<p>Код включён. Записи зашифрованы, приложение закрывается через минуту после сворачивания.</p><div class="two"><button data-a="locknow">Закрыть сейчас</button><button data-a="nocode">Отключить код</button></div>':globalThis.crypto?.subtle?'<p>Поставь код, чтобы никто с твоим телефоном не прочитал записи.</p><form data-f="setcode"><label>Новый код, от 6 знаков<input id="code1" type="password" autocomplete="new-password"></label><label>Повтори код<input id="code2" type="password" autocomplete="new-password"></label><p class="dim sm">Лучше всего фраза из нескольких слов. Забытый код не восстановить, поэтому сначала сделай копию.</p><p id="cerr" role="alert" style="color:var(--s)"></p><button class="go">Включить защиту</button></form>':'<p>Этот браузер не поддерживает шифрование, поэтому код включить нельзя.</p>'}`:''}
+ <h2>Твои записи</h2><p>Они хранятся только в этом браузере и никуда не отправляются. Если очистить его данные или сменить телефон, записи пропадут, поэтому иногда сохраняй копию.</p>
+ <div class="two"><button data-a="backup">Сделать копию</button><button data-a="restore">Вернуть из копии</button></div>
+ ${backup=='out'?`<label>${K?'Копия зашифрована твоим кодом. Сохрани текст в заметках':'Сохрани этот текст в заметках. В нём все твои личные записи, никому его не отправляй'}<textarea id="copy" readonly>${esc(copy)}</textarea></label><button data-a="copy">Скопировать</button>`:''}
+ ${backup=='in'?`<label>Вставь текст копии. Он заменит нынешние записи<textarea id="paste"></textarea></label><label>Код от копии, если она зашифрована<input id="pcode" type="password" autocomplete="off"></label><button data-a="paste">Заменить записи</button>`:''}
+ <p id="err" role="alert" style="color:var(--s)"></p>${S.ready?`<button class="ln" data-a="wipe">${wipe?'Точно удалить всё? Нажми ещё раз':'Удалить все записи'}</button>`:''}`}
+};
+const HF=(()=>{try{const f=new Intl.DateTimeFormat('ru-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'});return f.resolvedOptions().calendar=='islamic-umalqura'?f:null}catch{return null}})();
+const hp=d=>{const o={};HF.formatToParts(d).forEach(x=>o[x.type]=parseInt(x.value));return o},HM=['мухаррам','сафар','раби аль-авваль','раби ас-сани','джумада аль-уля','джумада ас-сани','раджаб','шаабан','рамадан','шавваль','зуль-каада','зуль-хиджа'];
+// Время намаза в часовом поясе выбранного города; off: сдвиг дня
+function times(off=0){const c=S.pc,A=globalThis.adhan;if(!c)return null;const[la,lo,tz,]=CITY[c.city];const [y,m,d]=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);
+ const day=new Date(y,m-1,d+off),f=x=>isNaN(x)?'—':x.toLocaleTimeString('ru-RU',{timeZone:tz,hour:'2-digit',minute:'2-digit'}),tab=c.m=='g'&&c.asr=='h'&&day.getFullYear()==2027&&globalThis.KG2027?.[c.city]?.[gap('2027-01-01',key(day))];
+ if(tab){const at=(j,o)=>new Date(Date.UTC(2027,day.getMonth(),day.getDate(),+tab.slice(j*4,j*4+2)-6,+tab.slice(j*4+2,j*4+4)+o));return{off:true,list:[0,2,3,4,5].map((j,i)=>at(j,c.off[i])),rise:at(1,0),f}}
+ if(!A)return null;const p=c.m=='t'?A.CalculationMethod.Turkey():c.m=='w'?A.CalculationMethod.MuslimWorldLeague():A.CalculationMethod.Other();if(c.m=='g'){p.fajrAngle=18;p.ishaAngle=16;p.methodAdjustments.maghrib=7}if(c.m=='k'||c.m=='r'){p.fajrAngle=c.m=='k'?15:16;p.ishaAngle=15}
+ const co=new A.Coordinates(la,lo);p.madhab=c.asr=='h'?A.Madhab.Hanafi:A.Madhab.Shafi;p.highLatitudeRule=A.HighLatitudeRule.recommended(co);PK.forEach((k,i)=>p.adjustments[k]=c.off[i]);
+ const t=new A.PrayerTimes(co,day,p);return{list:PK.map(k=>t[k]),rise:t.sunrise,f}}
+function nextPray(){const t=times();if(!t)return null;const n=Date.now();let i=t.list.findIndex(x=>x>n),x=t.list[i];if(i<0){i=0;x=times(1).list[0]}const m=Math.ceil((x-n)/6e4);return isNaN(m)?null:{i,at:t.f(x),left:(m>=60?Math.floor(m/60)+' ч ':'')+m%60+' мин'}}
+function prayBox(pr){const c=S.pc,t=times(),n=t&&nextPray(),sel=(id,l,o,v)=>`<label>${l}<select id="${id}" data-pc="${id}">${o.map(x=>`<option value="${x[0]}" ${x[0]==v?'selected':''}>${x[1]}</option>`).join('')}</select></label>`,cities=sel('pcity','Город',[['','Выбери город'],...Object.keys(CITY).sort((a,b)=>a.localeCompare(b,'ru')).map(x=>[x,x])],c?.city||'');
+ if(!c)return cities+chips(PRAY,x=>pr.includes(x),'pray')+'<p class="dim sm">Выбери город, и здесь появится время. Если твоего нет, напиши Claude в чате, он добавит.</p>';
+ if(!t)return chips(PRAY,x=>pr.includes(x),'pray')+'<p class="dim">Расчёт времени не загрузился. Обнови страницу.</p>';
+ return `${n?`<p class="dim">${PRAY[n.i]} через ${n.left}</p><div class="big">${n.at}</div>`:''}<div style="margin-top:16px">${PRAY.map((x,i)=>`<button class="st ${pr.includes(x)?'ok':''}" data-a="pray" data-v="${x}" aria-pressed="${pr.includes(x)}"><i>${pr.includes(x)?'<svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3.5" fill="none" stroke="#131318" stroke-width="2.4"/></svg>':''}</i><span><b>${x}</b>${i?'':`<small>До восхода в ${t.f(t.rise)}</small>`}</span><b>${t.f(t.list[i])}</b></button>`).join('')}</div>
+ <details><summary style="padding:12px 0;cursor:pointer;font-weight:600">${esc(c.city)}: город и точность</summary>${cities}${sel('pm','Метод расчёта',Object.entries(METH),c.m)}${sel('pa','Аср',[['h','Ханафитский мазхаб'],['s','Шафиитский, маликитский, ханбалитский']],c.asr)}<p class="dim sm">Отличается от мечети? Добавь или убери минуты:</p><div class="two">${PRAY.map((x,i)=>`<label>${x}<input type="number" id="po${i}" data-pc="o${i}" min="-60" max="60" value="${c.off[i]}"></label>`).join('')}</div></details>`}
+function hijri(d){if(!HF)return'';const h=hp(d);return `${h.day} ${HM[h.month-1]} ${h.year} года хиджры, по расчёту`}
+function ramadan(){if(!HF)return null;for(let i=0;i<400;i++){const k=add(key(),i);if(hp(dt(k)).month==9)return[i,dt(k).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})]}return null}
+function insight(){const ds=[...new Set(S.moods.map(x=>x.d))].filter(d=>done(d,'m')),sp=d=>sum(x=>x.k=='out'&&x.d==d),avg=a=>a.reduce((x,d)=>x+sp(d),0)/a.length;let b=null;
+ for(const e of [...HARD,...EMO]){const y=ds.filter(d=>S.moods.some(x=>x.d==d&&x.e.includes(e))),n=ds.filter(d=>!y.includes(d));if(y.length<3||n.length<3)continue;const A=avg(y),B=avg(n);if(!B)continue;const r=A/B;if((r>=1.25||r<=.8)&&(!b||Math.abs(Math.log(r))>Math.abs(Math.log(b.r))))b={e,r,A,B}}
+ return b?`<h3>В дни с отметкой «${b.e}» траты ${b.r>1?'выше':'ниже'}</h3><p>В среднем ${mon(Math.round(b.A))} против ${mon(Math.round(b.B))} в остальные дни.</p><p class="dim sm">Это совпадение за все записанные дни, а не доказательство причины.</p>`
+ :ds.length<6?`<h3>Пока мало данных</h3><p class="dim">Отмечай чувства и деньги в один день. Дней с обоими шагами: ${ds.length}, для сравнения нужно хотя бы 6.</p>`:'<h3>Явной связи пока нет</h3><p class="dim">Чувства и траты пока не меняются вместе заметно.</p>'}
+
+function influence(){const from=add(key(),-29),c=new Map();for(const x of S.moods)if(x.d>=from&&x.e.length){const b=x.e.some(e=>HARD.includes(e)),g=x.e.some(e=>!HARD.includes(e));for(const w of x.w){const k=w.toLowerCase(),o=c.get(k)||{w,b:0,g:0};o.b+=b;o.g+=g;c.set(k,o)}}
+ const l=[...c.values()],part=(k,o)=>l.filter(x=>x[k]>1&&x[k]>x[o]).sort((a,b)=>b[k]-a[k]).slice(0,5),B=part('b','g'),U=part('g','b'),list=(t,a,k,cl)=>a.length?`<h3>${t}</h3><div class="${cl}" style="margin-top:12px">${a.map(x=>`<div class="row"><span>${esc(x.w)}</span><b>${x[k]} ${plural(x[k],'раз','раза','раз')}</b></div><div class="bar"><i style="width:${x[k]/a[0][k]*100}%"></i></div>`).join('')}</div>`:'';
+ return B.length||U.length?list('Чаще рядом с тяжёлыми чувствами',B,'b','s')+list('Чаще рядом с хорошими чувствами',U,'g','m')+'<p class="dim sm">За 30 дней. Это подсказка, с чего начать разговор или перемены, а не список виноватых.</p>':'<p class="dim">Отмечай в «Состоянии», кто или что повлияло. Здесь появится то, что повторилось хотя бы дважды.</p>'}
+
+// ---------- Игры ----------
+const R=n=>Math.floor(Math.random()*n),COL=[['Синий','--h'],['Красный','--s'],['Зелёный','--m'],['Жёлтый','--p']];
+function start(t){clearInterval(timer);G={t,i:0,ok:0,len:4,bad:0,msg:''};round()}
+function round(){if(G.t=='num'){if(G.bad>1||G.len>12)return finish();G.q=Array.from({length:G.len},()=>R(10)).join('');G.show=true;render();clearTimeout(timer);timer=setTimeout(()=>{if(!G)return;G.show=false;render();$('ans')?.focus()},1000+G.len*450)}
+ else if(G.t=='col'){if(G.i>=16)return finish();G.w=R(4);do G.c=R(4);while(G.c==G.w&&R(4));render()}
+ else{if(G.i>=6)return finish();const a=1+R(9),b=2+R(6),t=(G.i+R(2))%4;let s;if(t==0)s=[0,1,2,3,4].map(i=>a+b*i);else if(t==1)s=[0,1,2,3,4].map(i=>a*2**i);else if(t==2){s=[a];for(let i=0;i<4;i++)s.push(s[i]+b+i)}else{s=[a,a+b];for(let i=2;i<6;i++)s.push(s[i-1]+s[i-2])}
+  const y=s.at(-1),o=new Set([y]);while(o.size<4)o.add(Math.max(1,y+(R(2)?1:-1)*(1+R(Math.max(4,b)))));G.s=s.slice(0,-1);G.y=y;G.o=[...o].sort((x,z)=>x-z);render()}}
+function finish(){G.score=G.t=='num'?(G.ok?G.len-1:0):G.ok;G.end=true;G.rec=G.score>S.best[G.t];if(G.rec)S.best[G.t]=G.score;flag('h');render()}
+function game(){const g=GAMES.find(x=>x[0]==G.t);if(G.end)return `<h1>${G.rec?'Новый рекорд':'Готово'}</h1><div class="stage"><div><div class="num" style="color:var(--c)">${G.score}</div><p>${{num:'цифр подряд',col:'верных из 16',ser:'верных из 6'}[G.t]}</p></div></div><button class="go" data-a="game" data-v="${G.t}">Ещё раз</button><button class="go" style="background:var(--up);color:var(--ink)" data-a="quit">К сдвигу мышления</button>`;
+ const top=`<div class="row"><h1>${g[1]}</h1><button data-a="quit">Выйти</button></div><p class="dim" role="status">${G.msg||g[2]}</p>`;
+ if(G.t=='num')return top+(G.show?`<div class="stage"><span>${G.q}</span></div><p class="dim">Запоминай</p>`:`<form data-f="num"><label>Какое было число?<input id="ans" inputmode="numeric" autocomplete="off"></label><button class="go">Проверить</button></form>`);
+ if(G.t=='col')return top+`<div class="stage"><span style="color:var(${COL[G.c][1]})">${COL[G.w][0]}</span></div><div class="two">${COL.map((c,i)=>`<button data-a="col" data-v="${i}">${c[0]}</button>`).join('')}</div><p class="dim">${G.i+1} из 16</p>`;
+ return top+`<div class="stage"><span style="font-size:clamp(25px,7.5vw,42px)">${G.s.join(', ')}, ?</span></div><div class="two">${G.o.map(x=>`<button data-a="ser" data-v="${x}">${x}</button>`).join('')}</div><p class="dim">${G.i+1} из 6</p>`}
+function air(){return `<h1>Дыхание</h1><p class="dim">Вдох на 4 счёта, выдох на 6. Закружится голова, дыши как обычно.</p><div class="air" id="air">Готовься</div><p id="airt" style="text-align:center">Осталось 2:00</p><button class="go" data-a="ex" data-v="">Закончить</button>`}
+function breathe(){const t0=Date.now();let was='';clearInterval(timer);const tick=()=>{const a=$('air');if(!a)return clearInterval(timer);const s=Math.floor((Date.now()-t0)/1000);if(s>=120){clearInterval(timer);a.textContent='Готово';$('airt').textContent='Заметь, что изменилось в теле';return}
+ const c=s%10,i=c<4,p=i?'Вдох':'Выдох';a.textContent=`${p} ${i?c+1:c-3}`;if(p!=was){was=p;a.style.transitionDuration=i?'4s':'6s';a.style.transform=`scale(${i?1:.68})`}const l=120-s;$('airt').textContent=`Осталось ${Math.floor(l/60)}:${String(l%60).padStart(2,'0')}`};timer=setInterval(tick,250);tick()}
+
+// ---------- Управление ----------
+const NAV=[['today','Сегодня',''],['state','Состояние','s'],['money','Деньги','m'],['people','Люди','p'],['week','Неделя','']],CLS={mind:'h',state:'s',money:'m',people:'p',talk:'p'};
+let view='today',drawn=key();
+const go=v=>{if(location.hash=='#'+v)route();else location.hash=v};
+function route(){$("toast").hidden=true;clearInterval(timer);G=null;ex='';help=false;wipe=false;backup=false;copyText='';pick=null;own=false;signs=[];zk=false;shiftPick=null;wkOff=0;money='';let v=location.hash.slice(1);if(!V[v])v='today';if(!S.ready)v='setup';if(v=='lock')v='today';if(locked)v='lock';view=v;
+ if(v=='setup'&&!D.su){Object.assign(D,{su:1,cur:S.cur,budget:S.budget||'',gn:S.goal.name,gt:S.goal.target||'',gh:S.goal.had||''});CATS.forEach((c,i)=>D['l'+i]=S.limits[c]||'')}
+ render();scrollTo(0,0)}
+function render(){drawn=key();const id=document.activeElement?.id,a=$('app');a.className=CLS[view]||'';a.innerHTML=(lost?'<div class="box s"><h3>Браузер не даёт сохранять записи</h3><p>Выключи приватный режим или открой страницу в другом браузере, иначе записи пропадут.</p></div>':'')+V[view]();
+ $('nav').innerHTML=S.ready&&!locked?NAV.map(n=>`<a class="${n[2]}" href="#${n[0]}" ${view==n[0]?'aria-current="page"':''}>${n[1]}</a>`).join(''):'';if(id&&id!='app')$(id)?.focus({preventScroll:true})}
+let tt;var undo;function toast(m,u){undo=u;$('toast').innerHTML=`<span style="padding:9px 8px 9px 0">${m}</span>${u?'<button data-a="undo">Вернуть</button>':''}`;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,5000)}
+const clear=(...k)=>{k.forEach(x=>delete D[x]);draft()},err=m=>{$('err').textContent=m};
+const note=(k,x)=>{S.notes.push({id:uid(),d:key(),k,x});save()};
+const A={nav:v=>go(v),game:v=>{start(v);scrollTo(0,0)},quit(){clearTimeout(timer);G=null;render();scrollTo(0,0)},
+ pray(v){const t=key(),p=S.pr[t]||[];S.pr[t]=p.includes(v)?p.filter(x=>x!=v):[...p,v];save();render()},zakat(){zk=true;render()},
+ card(){flag('card');render()},topic(){let n;do n=R(TOPICS.length);while(n==topic);topic=n;render()},talked(){flag('p');render();toast('Шаг «Люди» засчитан')},
+ shift(v){shiftPick=+v;flag('h');render()},
+ col(v){const ok=+v==G.c;G.ok+=ok;G.msg=ok?'Верно':'Нет, это был '+COL[G.c][0].toLowerCase();G.i++;round()},ser(v){const ok=+v==G.y;G.ok+=ok;G.msg=ok?'Верно':'Правильно было '+G.y;G.i++;round()},
+ emo(v){const e=D.e||[];D.e=e.includes(v)?e.filter(x=>x!=v):[...e,v];draft();render()},
+ inf(v){const w=D.w||[];D.w=w.includes(v)?w.filter(x=>x!=v):[...w,v];draft();render()},
+ sign(v){signs=signs.includes(v)?signs.filter(x=>x!=v):[...signs,v];render()},
+ brave(){const t=key();if(S.brave.some(x=>x.d==t))return;S.brave.push({d:t,i:S.lv});S.lv=Math.min(BRAVE.length-1,S.lv+1);flag('p');render();toast('Шаг смелости засчитан')},
+ easy(){S.lv=Math.max(0,S.lv-1);save();render()},hard(){S.lv=Math.min(BRAVE.length-1,S.lv+1);save();render()},
+ mood(){if(!D.e?.length)return toast('Выбери хотя бы одно чувство');const n=new Date();S.moods.push({id:uid(),d:key(n),t:n.toTimeString().slice(0,5),e:D.e,n:+D.n||5,why:str(D.why).trim(),w:[...new Set([...(D.w||[]),str(D.w2,60).trim()])].filter(Boolean)});save();clear('e','n','why','w','w2');render();toast('Состояние записано')},
+ ex(v){clearInterval(timer);ex=v;render();scrollTo(0,0);if(v=='air')breathe()},help(){help=!help;render()},
+ cbt(){const q=['Мысль','За','Против','Честнее'],x=q.map((n,i)=>[n,str(D['c'+(i+1)]).trim()]).filter(y=>y[1]);if(!x.length)return toast('Напиши хотя бы мысль');note('Разбор мысли',x.map(y=>y.join(': ')).join('\n'));clear('c1','c2','c3','c4');ex='';render();scrollTo(0,0);toast('Разбор сохранён')},
+ kind(v){D.k=v;draft();render()},cat(v){D.c=v;draft();render()},all(){money='all';render()},
+ tx(){const a=num(D.a),d=D.d||key();if(!a)return err('Напиши сумму больше нуля');if(!isDay(d)||d>key())return err('Выбери сегодняшний или прошлый день');S.tx.push({id:uid(),d,k:D.k||'out',a,c:D.c||'Еда',note:str(D.note,200).trim()});save();clear('a','note','d');render();toast('Записано')},
+ none(){flag('no');render();toast('День без трат засчитан')},
+ del(v,b){const z=b.dataset.z,x=S[z].find(y=>y.id==v);if(!x)return;S[z]=S[z].filter(y=>y!=x);save();render();toast('Удалено',()=>{S[z].push(x);save();render()})},
+ undo(){const u=undo;$('toast').hidden=true;u?.()},
+ who(v){const l=SIT.map((x,i)=>i).filter(i=>SIT[i][0]==v);pi=l[dayNo()%l.length];pick=null;own=false;clear('own');render()},
+ pick(v){pick=+v;flag('p');render()},next(){const c=SIT[pi][0];do pi=(pi+1)%SIT.length;while(SIT[pi][0]!=c);pick=null;own=false;clear('own');render();scrollTo(0,0)},
+ own(){const x=str(D.own).trim();if(!x)return toast('Сначала напиши ответ');note('Мой ответ',SIT[pi][1]+'\n'+x);clear('own');own=true;render()},
+ wk(v){wkOff=Math.min(0,wkOff+ +v);render()},rule(v){S.rule=v;save();render();toast('Правило появится на главном экране')},myrule(){const x=str(D.rule,300).trim();if(!x)return toast('Сначала напиши правило');clear('rule');A.rule(x)},norule(){S.rule='';save();render()},
+ cur(v){D.cur=v;draft();render()},
+ setup(){S.cur=D.cur||S.cur;S.budget=num(D.budget);S.goal={name:str(D.gn,80).trim(),target:num(D.gt),had:num(D.gh)};S.limits=Object.fromEntries(CATS.map((c,i)=>[c,num(D['l'+i])]).filter(x=>x[1]));if(!S.ready){S.ready=true;S.start=key()}save();D={};draft();go('today');toast('Сохранено')},
+ async backup(){await queue;try{copyText=K?localStorage.getItem(KEY):JSON.stringify(S)}catch{copyText=JSON.stringify(S)}backup='out';render()},
+ locknow(){lock()},async nocode(){await queue;K=null;salt='';save();render();toast('Код отключён, записи больше не зашифрованы')},
+ forgot(){if(!wipe){wipe=true;return render()}locked=false;K=null;S=clean({});D={};save();draft();route()},restore(){backup='in';render();$('paste').focus()},
+ async copy(){const c=$('copy');try{await navigator.clipboard.writeText(c.value);toast('Копия в буфере. Вставь её в заметки')}catch{c.focus();c.select();toast('Выделил текст, скопируй его вручную')}},
+ async paste(){let o;try{o=JSON.parse($('paste').value)}catch{}if(isEnc(o)){const c=$('pcode').value;if(!c)return err('Копия зашифрована. Введи её код.');try{o=await open(await derive(c,unb(o.salt)),o)}catch{return err('Код не подошёл или копия повреждена.')}}if(!o||o.v!==1||!Array.isArray(o.tx)||!Array.isArray(o.moods))return err('Это не похоже на копию. Вставь текст целиком.');const old=S;S=clean(o);S.ready=true;save();D={};draft();go('today');toast('Записи вернулись',()=>{S=old;save();route()})},
+ wipe(){if(!wipe){wipe=true;return render()}K=null;salt='';S=clean({});D={};save();draft();route()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.v,b)});
+async function unlock(){const b=document.querySelector('.go'),c=$('code').value;if(!c||b.disabled)return;b.disabled=true;b.textContent='Проверяю…';try{const o=JSON.parse(localStorage.getItem(KEY)),k=await derive(c,unb(o.salt)),x=await open(k,o);S=clean(x);K=k;salt=o.salt;locked=false;wipe=false;draft();route()}catch{await new Promise(z=>setTimeout(z,700));b.disabled=false;b.textContent='Открыть';err('Код не подошёл');$('code').select()}}
+async function setCode(){const a=$('code1').value,z=$('code2').value,er=m=>$('cerr').textContent=m,b=document.querySelector('[data-f=setcode] .go');if(b.disabled)return;if(a.length<6)return er('Нужно не меньше 6 знаков');if(/^(.)\1+$/.test(a)||'01234567890123456789'.includes(a)||'9876543210'.includes(a))return er('Такой код легко угадать, выбери другой');if(a!==z)return er('Коды не совпадают');b.disabled=true;b.textContent='Шифрую…';
+ try{const u=crypto.getRandomValues(new Uint8Array(16)),k=await derive(a,u);salt=b64(u);K=k;await save();const o=JSON.parse(localStorage.getItem(KEY));if(!isEnc(o))throw 0;await open(k,o);draft();render();toast('Защита включена')}catch{K=null;save();b.disabled=false;b.textContent='Включить защиту';er('Не получилось включить защиту. Записи на месте.')}}
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.f;if(f=='unlock')return unlock();if(f=='setcode')return setCode();if(!G)return;const ok=$('ans').value.trim()==G.q;G.msg=ok?'Верно, теперь длиннее':'Было '+G.q+(G.bad?'':'. Ещё одна попытка');if(ok){G.ok++;G.len++}else G.bad++;$('ans').blur();round()});
+document.addEventListener('input',e=>{const k=e.target.dataset.d;if(!k)return;D[k]=e.target.value;if(k=='n')$('nv').textContent=D.n;draft()});
+document.addEventListener('change',e=>{const k=e.target.dataset.pc,v=e.target.value;if(!k)return;if(k=='pcity')S.pc=cleanPc({...obj(S.pc),city:v,m:CITY[v]?.[3],off:[]});else if(S.pc){if(k=='pm')S.pc.m=v;else if(k=='pa')S.pc.asr=v;else S.pc.off[+k[1]]=Number(v);S.pc=cleanPc(S.pc)}save();const o=!!document.querySelector('details[open]');render();if(o&&document.querySelector('details'))document.querySelector('details').open=true});
+// обратный отсчёт до намаза, не трогая поля ввода
+let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(K&&away&&Date.now()-away>60000)lock()});
+setInterval(()=>{if(!document.hidden&&(view=='islam'||view=='today')&&S.pc&&!document.querySelector('details[open]')&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName))render()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&drawn!=key()&&!G&&!ex){pi=null;pick=null;shiftPick=null;render()}});
+addEventListener('hashchange',route);route();
+// расписание намаза грузится отдельно и не задерживает первый экран
+window.again=()=>{if(view=='today'||view=='islam')render()};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+fetch('news.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(o=>{const i=arr(obj(o).items).filter(x=>x.t&&/^https:\/\//.test(x.u));if(!i.length||!isDay(o.date))return;news={date:o.date,items:i.slice(0,8)};if(view=='talk'||view=='today')render()}).catch(()=>{});
+}
+</script></body></html>
