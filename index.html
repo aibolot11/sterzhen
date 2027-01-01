@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Стержень</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#131318">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#131416">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<meta name="claude:search" content="Ежедневный трекер привычек на русском: четыре коротких шага в день для головы, эмоций, денег и общения. В нём тренируют память и внимание, отмечают настроение, дышат, записывают траты, разбирают жизненные ситуации, учатся узнавать манипуляции, читают подборку новостей с вопросами для разговора, смотрят время намаза и итоги недели. Тёмный экран, где из цветных блоков растёт башня дней. Habit tracker, mood diary, budget.">
+<meta name="claude:search" content="Ежедневный трекер привычек на русском: четыре коротких шага в день для головы, эмоций, денег и общения. В нём тренируют память и внимание, отмечают настроение, дышат, записывают траты, разбирают жизненные ситуации, учатся узнавать манипуляции, читают подборку новостей с вопросами для разговора, смотрят время намаза и итоги недели. Тёмный экран, в центре круг из четырёх сторон, в каждой игра с вопросами и ответами. Habit tracker, mood diary, budget.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
 <style>
-:root{--bg:#131318;--up:#1f1f27;--line:#35353f;--ink:#f4f3f0;--dim:#b3b1bb;--h:#7295ff;--s:#ff8066;--m:#3ecf98;--p:#f5c84c;--c:var(--ink)}
+:root{--bg:#131416;--up:#1e1f22;--line:#34363a;--ink:#f2f2ef;--dim:#b2b4b6;--yes:#7fe0b0;--no:#ff9a85;--h:#7295ff;--s:#ff8066;--m:#3ecf98;--p:#f5c84c;--c:var(--ink)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
@@ -18,9 +18,9 @@ h2{font-size:20px;line-height:1.25;font-weight:800;margin:34px 0 12px}
 h3{font-size:17px;line-height:1.3;font-weight:600;margin:0}
 p{margin:8px 0;overflow-wrap:anywhere}.dim{color:var(--dim)}.sm{font-size:14px}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;min-height:44px;border:0;border-radius:12px;background:var(--up);padding:10px 16px;touch-action:manipulation}
+button{cursor:pointer;min-height:44px;border:0;border-radius:22px;background:var(--up);padding:10px 18px;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.go{width:100%;min-height:54px;background:var(--c);color:#131318;font-weight:800;font-size:17px;margin-top:16px}
+.go{width:100%;min-height:58px;border-radius:29px;background:var(--c);color:#131416;font-weight:800;font-size:17px;margin-top:16px}
 .ln{background:none;padding:10px 0;text-decoration:underline;text-underline-offset:4px;color:var(--dim)}
 input,select,textarea{width:100%;min-height:48px;background:var(--bg);border:1.5px solid #6a6975;border-radius:12px;padding:11px 13px;font-size:16px}
 textarea{min-height:92px;resize:vertical;display:block}input[type=range]{padding:0;border:0;accent-color:var(--c)}
@@ -28,31 +28,32 @@ label{display:block;margin:14px 0;font-weight:600}label>input,label>select,label
 .row{display:flex;gap:10px;align-items:center;justify-content:space-between}.row>.f{flex:1}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .box{background:var(--up);border-radius:18px;padding:18px;margin:16px 0}.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
-.box button:not(.go):not(.ln):not([aria-pressed=true]):not([style]){background:#33333e}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips button[aria-pressed=true]{background:var(--c);color:#131318;font-weight:600}
-.h{--c:var(--h)}.s{--c:var(--s)}.m{--c:var(--m)}.p{--c:var(--p)}
-.hero{display:flex;gap:26px;align-items:flex-end;margin:26px 0 22px;min-height:230px}
-.tw{flex:0 0 42%;max-width:230px;display:flex;flex-direction:column;gap:5px;border-bottom:4px solid var(--line);padding-bottom:5px}
-.fl{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;height:19px}.fl i,.wk i{border-radius:5px;background:var(--line)}.fl .on,.wk .on{background:var(--c)}
-.fl.now{height:38px}.fl.miss{height:5px;width:60%;align-self:center;display:block;background:var(--line);border-radius:3px}
+.box button:not(.go):not(.ln):not([aria-pressed=true]):not([style]){background:#303236}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips button[aria-pressed=true]{background:var(--c);color:#131416;font-weight:600}
+.h,.s,.m,.p{--c:var(--ink)}
+.ring{display:block;width:100%;max-width:400px;margin:4px auto 0}.ring g{cursor:pointer;outline:0}.ring path{fill:none;stroke:var(--line);stroke-width:18}.ring .on path{stroke:var(--ink)}.ring g:focus-visible path{stroke:var(--yes)}.ring .hit{stroke:transparent!important;stroke-width:66}.ring text{fill:var(--dim);font-size:16px;font-weight:600}.ring .on text{fill:var(--ink)}
+.mid{text-align:center}.mid h2{font-size:30px;margin:2px 0 0;letter-spacing:-.02em}.foot{display:flex;justify-content:space-between;color:var(--dim);font-size:15px;margin:18px 4px 30px}
+.qz{min-height:calc(100dvh - 60px);display:flex;flex-direction:column}.qz h1{font-size:clamp(25px,7.4vw,36px);margin:26px 0 20px}.pg{display:flex;gap:6px;align-items:center}.pg i{flex:1;height:5px;border-radius:3px;background:var(--line)}.pg .on{background:var(--ink)}.pg .x{margin:-8px -10px -8px 4px}
+.an{display:block;width:100%;text-align:left;min-height:62px;border-radius:20px;margin:0 0 10px;padding:14px 20px;line-height:1.35;border:2px solid transparent}.an[aria-pressed=true]{background:var(--ink);color:#131416;font-weight:600}.an.yes{border-color:var(--yes)}.an.no{border-color:var(--no)}.an b{display:block;font-size:14px}.an.yes b{color:var(--yes)}.an.no b{color:var(--no)}.qz .two .an{margin:0}.qz .end{margin-top:auto;padding-top:18px}.qz .end .go{margin-top:12px}
+.lv{display:flex;justify-content:space-between;color:var(--dim);font-size:15px;margin-top:12px}
 .num{font-size:clamp(64px,20vw,104px);line-height:.9;font-weight:800;letter-spacing:-.05em}
 .st{width:100%;display:flex;gap:14px;align-items:center;text-align:left;background:none;border-top:1px solid var(--line);border-radius:0;padding:14px 0}
 .st>i{flex:none;width:30px;height:30px;border-radius:9px;border:2.5px solid var(--c);display:grid;place-items:center}.st.ok>i{background:var(--c)}
 .st>span{flex:1}.st b,.st small{display:block}.st b{font-size:17px}.st small{color:var(--dim);font-size:14px}.st em{font-style:normal;color:var(--dim);font-size:14px}
-.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:7px 0 16px}.bar i{display:block;height:100%;background:var(--c)}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:7px 0 16px}.bar.over i{background:var(--no)!important}.bar i{display:block;height:100%;background:var(--c)}
 .big{font-size:clamp(52px,16vw,84px);font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--c);overflow-wrap:anywhere}
 .tx{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:8px 0}.tx>div{flex:1;overflow-wrap:anywhere}.tx b{white-space:nowrap}
 .x{background:none;width:44px;padding:0;color:var(--dim);font-size:22px}
-.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:22px 0 12px;text-align:center;font-size:14px;color:var(--dim)}.wk i{display:block;height:38px;margin-bottom:5px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:22px 0 12px;text-align:center;font-size:14px;color:var(--dim)}.wk i{display:block;height:38px;margin-bottom:5px;border-radius:10px;background:var(--line)}.wk .on{background:var(--ink)}
 .op{display:block;width:100%;text-align:left;margin:10px 0;padding:14px 16px;line-height:1.4}.op.pick{outline:2.5px solid var(--c)}.op small{display:block;color:var(--dim);font-size:14.5px;margin-top:7px}.op small b{color:var(--ink)}
 .stage{min-height:210px;display:grid;place-items:center;text-align:center;font-weight:800}.stage span{font-size:clamp(38px,13vw,68px);letter-spacing:.03em;line-height:1.1}
-.air{width:210px;height:210px;border-radius:50%;background:var(--c);color:#131318;display:grid;place-items:center;margin:34px auto;font-size:22px;font-weight:800;text-align:center;transform:scale(.68);transition:transform linear}
-nav{position:fixed;inset:auto 0 0;background:#1a1a21;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+.air{width:210px;height:210px;border-radius:50%;background:var(--c);color:#131416;display:grid;place-items:center;margin:34px auto;font-size:22px;font-weight:800;text-align:center;transform:scale(.68);transition:transform linear}
+nav{position:fixed;inset:auto 0 0;background:#18191b;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
 nav div{max-width:620px;margin:auto;display:flex;justify-content:space-around}
-nav a{color:var(--dim);text-decoration:none;font-size:13px;padding:11px 3px 12px;min-height:54px;text-align:center}nav a::before{content:"";display:block;width:26px;height:8px;border-radius:3px;background:var(--line);margin:0 auto 6px}
-nav a[aria-current]{color:var(--ink);font-weight:600}nav a[aria-current]::before{background:var(--c)}
+nav a{color:var(--dim);text-decoration:none;font-size:13px;padding:11px 3px 12px;min-height:54px;text-align:center}nav a::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--line);margin:0 auto 6px}
+nav a[aria-current]{color:var(--ink);font-weight:600}nav a[aria-current]::before{background:var(--ink)}nav[hidden]{display:none}
 a{color:var(--ink)}
-#toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#131318;border-radius:12px;padding:6px 8px 6px 16px;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100% - 32px)}#toast[hidden]{display:none}#toast button{background:none;font-weight:800;text-decoration:underline}
+#toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#131416;border-radius:12px;padding:6px 8px 6px 16px;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100% - 32px)}#toast[hidden]{display:none}#toast button{background:none;font-weight:800;text-decoration:underline}
 @media(prefers-reduced-motion:reduce){.air{transition:none;transform:none!important}}
 </style></head><body>
 <main id="app" tabindex="-1"><h1>Стержень</h1><p id="boot">Загружаю…</p></main>
@@ -122,6 +123,8 @@ const SIT=[
 // Лестница смелости: от лёгкого к трудному
 const BRAVE=['Посмотри человеку в глаза и кивни при встрече','Скажи продавцу «здравствуйте» и «хорошего дня» чуть громче обычного','Спроси у прохожего дорогу или время','Напиши другу первым: «Вспомнил тебя, как ты?»','Сделай искренний комплимент поступку: «Классно объяснил»','Задай один вопрос в общем разговоре','Скажи своё мнение, когда оно отличается: «А мне ближе другое»','Поговори с малознакомым человеком две минуты','Откажи в мелочи спокойно и без оправданий','Расскажи в компании короткую историю из своей недели','Позови кого-то на кофе или прогулку','Первым заговори с человеком, который тебе интересен'];
 const SIGNS=['Тебе часто внушают вину','Тебя торопят с решением','Просят держать в тайне','Отрицают то, что было','Отдаляют от друзей и семьи','После «нет» наказывают молчанием','Унижают и говорят «это шутка»','Угрожают или контролируют телефон и деньги'];
+const MINDQ=[['Бита и мяч вместе стоят 110. Бита дороже мяча на 100. Сколько стоит мяч?','5','10','15','5 + 105 = 110, и разница ровно 100.'],['Как лучше запомнить прочитанное?','Закрыть текст и вспомнить самому','Перечитать ещё раз','Подчеркнуть всё маркером','Попытка вспомнить укрепляет память сильнее, чем повторное чтение.'],['Монета пять раз подряд упала орлом. Какой теперь шанс на решку?','50%','Почти 100%','Меньше 10%','Монета не помнит прошлые броски.'],['В гонке ты обогнал того, кто бежал вторым. Какой ты теперь?','Второй','Первый','Третий','Ты занял его место, а первый всё ещё впереди.'],['Все розы цветы. Некоторые цветы быстро вянут. Значит ли это, что некоторые розы быстро вянут?','Не обязательно','Да, точно','Нет, розы не вянут','Быстро вянуть могут совсем другие цветы.'],['У фермера 17 овец. Все, кроме 9, убежали. Сколько осталось?','9','8','17','«Все, кроме 9» значит, что 9 остались.'],['Сколько месяцев в году имеют 28 дней?','Все 12','Один','Четыре','28-е число есть в каждом месяце.'],['Телефон мешает учиться. Что сделать первым?','Убрать его в другую комнату','Пообещать себе терпеть','Учиться дольше','Изменить обстановку легче, чем всё время бороться с собой.'],['Ты уверен, что прав. Как проверить себя честно?','Поискать то, что говорит против','Найти ещё подтверждения','Спросить того, кто согласен','Подтверждения легко найти почти для любой мысли.'],['Дело большое, и ты его откладываешь. С чего начать?','С куска на пять минут','С поиска идеального плана','С ожидания настроя','Маленькое начало снижает страх, а настрой часто приходит по ходу.']];
+const MONEYQ=[['Пришла зарплата. Что сделать первым?','Сразу отложить часть','Купить то, что давно хотел','Отложить остаток в конце месяца','К концу месяца остатка чаще всего нет.'],['Тебе обещают 30% в месяц без риска. Что это?','Признак обмана','Удачная возможность','Обычный доход','Высокий доход без риска не бывает.'],['Вещь стоит 1000. Скидка 20%, потом ещё 10%. Сколько платить?','720','700','730','1000 − 20% = 800, затем 800 − 10% = 720.'],['Сколько денег можно спокойно дать в долг другу?','Сколько не страшно потерять','Сколько он попросит','Все накопления, он же друг','Так ты бережёшь и деньги, и дружбу.'],['Доход вырос на 5000. Как поступить мудрее?','Часть прибавки откладывать','Сразу поднять все расходы','Взять кредит побольше','Если расходы растут вместе с доходом, свободных денег не прибавится.'],['Очень хочется дорогую вещь прямо сейчас. Что делать?','Подождать сутки','Взять в рассрочку','Купить, пока не передумал','За сутки часто становится ясно, нужна ли она.'],['Что ислам говорит о торговле и лихве?','Торговля дозволена, лихва запрещена','Дозволено и то и другое','Запрещено и то и другое','Об этом сказано в Коране, 2:275.'],['Цены выросли на 10%, а доход нет. Что изменилось?','Купить получится меньше','Ничего','Купить получится больше','Это и есть инфляция.'],['С 20 000 в месяц ты откладываешь 10%. Сколько выйдет за год?','24 000','20 000','2 400','2000 в месяц × 12 = 24 000.'],['Зачем нужна подушка безопасности?','Пережить трудный месяц без долгов','Чтобы тратить на отдых','Чтобы показать друзьям','Обычно советуют запас на 3–6 месяцев расходов.']];
 const INF=['Сон','Еда','Деньги','Учёба или работа','Соцсети','Семья','Друзья','Девушка','Здоровье','Спорт','Отдых'];
 const GOOD=[0,1,2,0,1,2,0]; // верный вариант в каждом SHIFT
 const TOPICS=[['Что хорошего случилось у тебя на этой неделе?','А что в этом было самым приятным?'],['Чему ты сейчас учишься или хочешь научиться?','Что тебя к этому подтолкнуло?'],['Какой фильм ты можешь пересматривать?','Какая сцена любимая?'],['Если бы завтра был свободный день без дел, как бы ты его провёл?','А когда такой был в последний раз?'],['Какая песня у тебя сейчас на повторе?','С чем она у тебя связана?'],['Какое место в твоём городе ты бы показал гостю?','Почему именно оно?'],['Кем ты хотел стать в детстве?','Что от этого осталось сейчас?'],['Какой совет тебе по-настоящему помог?','Кто его дал?'],['Что ты готовишь лучше всего?','Кто научил?'],['Куда бы ты поехал, если бы билет был бесплатным?','Что бы сделал там первым?'],['Что в последнее время тебя рассмешило?','Покажешь?'],['Какая привычка тебе реально помогает?','Как удалось её удержать?'],['Что люди часто неправильно о тебе думают?','А как на самом деле?'],['Какой навык ты бы хотел получить за одну ночь?','Что сделал бы с ним утром?']];
@@ -147,7 +150,6 @@ const METH={g:'Как у муфтията Кыргызстана',k:'Фаджр 
 const PK=['fajr','dhuhr','asr','maghrib','isha'];
 const PRAY=['Фаджр','Зухр','Аср','Магриб','Иша'];
 const MAGNET=[['Здоровайся первым и по имени','«Ассаляму алейкум, Тимур! Как ты?»'],['Слушай, чтобы понять','«Правильно понимаю, тебя задело, что не спросили?»'],['Помни мелочи','«Ты переживал за экзамен. Как прошло?»'],['Хвали поступок, а не внешность','«Ты спокойно объяснил, сразу стало понятно»'],['Помогай в малом','«Мне по пути, давай донесу»'],['Не говори плохо о тех, кого нет рядом','«Давай лучше у него самого спросим»'],['Держи слово','Обещай меньше, делай точно']];
-const MARKS=[[1,'Фундамент'],[3,'Первый разгон'],[7,'Неделя силы'],[14,'Крепкие стены'],[30,'Высотка'],[60,'Виден весь город'],[100,'Стержень']];
 const RULES=['Если тревожно, сначала 2 минуты дыхания, потом покупки','Незапланированную покупку откладываю на сутки','В день дохода сразу откладываю 10%','Раз в неделю первым пишу другу','В ссоре говорю «мне неприятно, когда…» вместо «ты вечно»'];
 const STEPS=[['h','Голова','Тренировка и сдвиг мышления',5,'mind'],['s','Состояние','Понять, что чувствуешь',3,'state'],['m','Деньги','Записать траты за день',2,'money'],['p','Люди','Шаг смелости или одна ситуация',3,'people']];
 const GAMES=[['num','Память','Запомни число и повтори'],['col','Внимание','Выбери цвет букв, а не слово'],['ser','Логика','Продолжи ряд чисел']];
@@ -166,11 +168,11 @@ const str=(x,n=3000)=>typeof x=='string'?x.slice(0,n):'',arr=x=>Array.isArray(x)
 function clean(o){o=obj(o);const g=obj(o.goal),L=obj(o.limits),f=obj(o.flags);
  return{v:1,ready:!!o.ready,start:isDay(o.start)?o.start:key(),cur:CUR.includes(o.cur)?o.cur:'₽',budget:num(o.budget),goal:{name:str(g.name,80),target:num(g.target),had:num(g.had)},
  limits:Object.fromEntries(CATS.map(c=>[c,num(L[c])]).filter(x=>x[1])),
- flags:Object.fromEntries(Object.entries(f).filter(([k])=>isDay(k)).map(([k,v])=>[k,{h:!!obj(v).h,p:!!obj(v).p,no:!!obj(v).no,card:!!obj(v).card}])),
+ flags:Object.fromEntries(Object.entries(f).filter(([k])=>isDay(k)).map(([k,v])=>[k,{h:!!obj(v).h,p:!!obj(v).p,no:!!obj(v).no,card:!!obj(v).card,m:!!obj(v).m}])),
  moods:arr(o.moods).filter(x=>isDay(x.d)).map(x=>({id:str(x.id,40)||uid(),d:x.d,t:str(x.t,5),e:(Array.isArray(x.e)?x.e:[]).filter(e=>EMO.includes(e)),n:Math.min(10,Math.max(1,num(x.n)||5)),why:str(x.why),w:(Array.isArray(x.w)?x.w:[]).map(w=>str(w,60)).filter(Boolean)})),
  tx:arr(o.tx).filter(x=>isDay(x.d)&&num(x.a)).map(x=>({id:str(x.id,40)||uid(),d:x.d,k:['out','in','save'].includes(x.k)?x.k:'out',a:num(x.a),c:CATS.includes(x.c)?x.c:'Другое',note:str(x.note,200)})),
  notes:arr(o.notes).filter(x=>isDay(x.d)).map(x=>({id:str(x.id,40)||uid(),d:x.d,k:str(x.k,40),x:str(x.x,8000)})),
- lv:Math.min(BRAVE.length-1,Math.floor(num(o.lv))),brave:arr(o.brave).filter(x=>isDay(x.d)).map(x=>({d:x.d,i:Math.min(BRAVE.length-1,Math.floor(num(x.i)))})),pc:cleanPc(o.pc===undefined?{city:'Бишкек'}:obj(o.pc)),pr:Object.fromEntries(Object.entries(obj(o.pr)).filter(([k,v])=>isDay(k)&&Array.isArray(v)).map(([k,v])=>[k,v.filter(x=>PRAY.includes(x))])),best:{num:num(obj(o.best).num),col:num(obj(o.best).col),ser:num(obj(o.best).ser)},rule:str(o.rule,300)}}
+ xp:Object.fromEntries(['h','s','m','p'].map(k=>[k,Math.floor(num(obj(o.xp)[k]))])),lv:Math.min(BRAVE.length-1,Math.floor(num(o.lv))),brave:arr(o.brave).filter(x=>isDay(x.d)).map(x=>({d:x.d,i:Math.min(BRAVE.length-1,Math.floor(num(x.i)))})),pc:cleanPc(o.pc===undefined?{city:'Бишкек'}:obj(o.pc)),pr:Object.fromEntries(Object.entries(obj(o.pr)).filter(([k,v])=>isDay(k)&&Array.isArray(v)).map(([k,v])=>[k,v.filter(x=>PRAY.includes(x))])),best:{num:num(obj(o.best).num),col:num(obj(o.best).col),ser:num(obj(o.best).ser)},rule:str(o.rule,300)}}
 function cleanPc(c){return CITY[c.city]?{city:c.city,m:METH[c.m]?c.m:CITY[c.city][3],asr:c.asr=='s'?'s':'h',off:PK.map((_,i)=>Math.max(-60,Math.min(60,Math.trunc(Number(Array.isArray(c.off)?c.off[i]:0))||0)))}:null}
 const isEnc=o=>obj(o).enc===1&&['salt','iv','data'].every(k=>typeof o[k]=='string');
 let lost=false,S,D={},BOX=null,copyText='';
@@ -189,10 +191,10 @@ const save=()=>{if(locked)return;const text=JSON.stringify(S),k=K,sl=salt;
 const draft=()=>{try{if(K||locked)localStorage.removeItem(DK);else localStorage.setItem(DK,JSON.stringify(D))}catch{}};
 async function lock(){if(!K)return;await queue;K=null;locked=true;S=clean({});D={};undo=null;copyText='';$('toast').hidden=true;G=null;clearTimeout(timer);route()}
 // вторая вкладка не должна затирать данные первой
-addEventListener('storage',e=>{if(e.key!=KEY||!e.newValue||locked)return;let o;try{o=JSON.parse(e.newValue)}catch{return}const show=()=>{if(!G&&!ex)render()};
+addEventListener('storage',e=>{if(e.key!=KEY||!e.newValue||locked)return;let o;try{o=JSON.parse(e.newValue)}catch{return}const show=()=>{if(!G&&!Q&&!ex)render()};
  if(!isEnc(o)){K=null;S=clean(o);show()}else if(K&&o.salt==salt)open(K,o).then(x=>{if(!locked){S=clean(x);show()}}).catch(()=>{});else{K=null;locked=true;S=clean({});D={};route()}});
 const flag=(k,d=key())=>{(S.flags[d]??={})[k]=true;save()};
-const done=(d,k)=>k=='s'?S.moods.some(x=>x.d==d):k=='m'?!!S.flags[d]?.no||S.tx.some(x=>x.d==d):!!S.flags[d]?.[k];
+const done=(d,k)=>k=='s'?S.moods.some(x=>x.d==d):k=='m'?!!S.flags[d]?.no||!!S.flags[d]?.m||S.tx.some(x=>x.d==d):!!S.flags[d]?.[k];
 const any=d=>STEPS.some(s=>done(d,s[0]));
 const first=()=>[S.start,...S.tx.map(x=>x.d),...S.moods.map(x=>x.d),...Object.keys(S.flags)].sort()[0];
 const sum=f=>S.tx.filter(f).reduce((a,x)=>a+x.a,0);
@@ -202,59 +204,45 @@ const nice=d=>d==key()?'Сегодня':d==add(key(),-1)?'Вчера':dt(d).toLo
 const dayNo=()=>Math.max(0,gap('2026-01-01',key()));
 
 // ---------- Экраны ----------
-let G=null,timer=0,ex='',help=false,money='',pi=null,pick=null,own=false,shiftPick=null,wkOff=0,wipe=false,backup=false,signs=[],zk=false,news=null,topic=null;
+let Q=null,G=null,timer=0,ex='',help=false,money='',wkOff=0,wipe=false,backup=false,signs=[],zk=false,news=null,topic=null;
 const V={
-today(){const t=key(),f=first(),n=gap(f,t)+1,list=Array.from({length:Math.min(n,12)},(_,i)=>add(t,-i));
- const total=Array.from({length:n},(_,i)=>add(f,i)).filter(any).length,left=STEPS.filter(s=>!done(t,s[0])),mins=left.reduce((a,s)=>a+s[3],0);
- return `<div class="row"><h1>Сегодня</h1><button data-a="nav" data-v="setup">Настройки</button></div>
- <p class="dim">${left.length?`Осталось ${left.length} ${plural(left.length,'шаг','шага','шагов')}, примерно ${mins} ${plural(mins,'минута','минуты','минут')}`:'Все четыре шага закрыты. Отдыхай.'}</p>
- <div class="hero"><div class="tw" role="img" aria-label="Башня: ${total} активных дней">${list.map((d,i)=>i&&!any(d)?'<div class="fl miss"></div>':`<div class="fl ${i?'':'now'}">${STEPS.map(s=>`<i class="${s[0]} ${done(d,s[0])?'on':''}"></i>`).join('')}</div>`).join('')}</div>
- <div><div class="num">${total}</div><h3>${plural(total,'этаж','этажа','этажей')} в башне</h3><p class="dim sm">Любой шаг за день строит этаж. Пропуск ничего не обнуляет.</p></div></div>
- ${(()=>{const c=CARDS[dayNo()%CARDS.length],nx=MARKS.find(x=>x[0]>total),hv=MARKS.filter(x=>x[0]<=total).at(-1);return `<p>${hv?`Уровень: <b>${hv[1]}</b>. `:''}${nx?`До «${nx[1]}» ${nx[0]-total} ${plural(nx[0]-total,'этаж','этажа','этажей')}.`:'Все уровни пройдены.'}</p>${S.flags[t]?.card?`<div class="box"><p class="dim sm">Карточка дня: ${c[0].toLowerCase()}</p><h3 style="font-size:20px">${c[1]}</h3><p class="dim sm">Завтра будет новая.</p></div>`:'<button class="go" data-a="card">Открыть карточку дня</button>'}<button class="st" data-a="nav" data-v="talk"><span><b>О чём говорить сегодня</b><small>${news?esc(news.items[0].t):'Новости, темы и советы для разговора'}</small></span><em>Открыть</em></button><button class="st" data-a="nav" data-v="islam"><span><b>Ислам</b><small>${(n=>n?`${PRAY[n.i]} в ${n.at}, через ${n.left}`:'Время намаза, аят дня, дуа, закят')(nextPray())}</small></span><em>Открыть</em></button>`})()}
- ${S.rule?`<div class="box"><p class="dim sm">Правило недели</p><h3>${esc(S.rule)}</h3></div>`:''}
- ${STEPS.map(s=>`<button class="st ${s[0]} ${done(t,s[0])?'ok':''}" data-a="nav" data-v="${s[4]}"><i>${done(t,s[0])?'<svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3.5" fill="none" stroke="#131318" stroke-width="2.4"/></svg>':''}</i><span><b>${s[1]}</b><small>${s[2]}</small></span><em>${done(t,s[0])?'Готово':s[3]+' мин'}</em></button>`).join('')}
- ${left.length?`<button class="go ${left[0][0]}" data-a="nav" data-v="${left[0][4]}">${left.length==4?'Начать':'Продолжить'}: ${left[0][1].toLowerCase()}</button>`:''}`},
+today(){const t=key(),f=first(),total=Array.from({length:gap(f,t)+1},(_,i)=>add(f,i)).filter(any).length,left=STEPS.filter(x=>!done(t,x[0])),nx=left[0],n=nextPray(),c=CARDS[dayNo()%CARDS.length];
+ // четыре стороны круга: дуга, крупная зона нажатия и подпись вдоль дуги
+ const P=(r,a)=>`${200+r*Math.cos(a)} ${200+r*Math.sin(a)}`,arc=(r,a,b,w=1)=>`M${P(r,w?a:b)}A${r} ${r} 0 0 ${w} ${P(r,w?b:a)}`,side=(x,i)=>{const a=-Math.PI/2+i*Math.PI/2+.05,b=a+Math.PI/2-.1,low=i==1||i==2;return `<g class="${done(t,x[0])?'on':''}" role="button" tabindex="0" data-a="nav" data-v="${x[4]}" aria-label="${x[1]}: ${done(t,x[0])?'готово':'не сделано'}"><path d="${arc(138,a,b)}"/><path id="tp${i}" style="stroke:none" d="${arc(low?172:160,a,b,low?0:1)}"/><text><textPath href="#tp${i}" startOffset="50%" text-anchor="middle">${x[1]}</textPath></text><path class="hit" d="${arc(150,a,b)}"/></g>`};
+ return `<h1 style="font-size:18px;text-align:center;font-weight:600">Сегодня</h1><svg class="ring" viewBox="10 10 380 380">${STEPS.map(side).join('')}<text x="200" y="222" text-anchor="middle" style="font-size:104px;font-weight:800;letter-spacing:-.05em;fill:var(--ink)">${left.length}</text><text x="200" y="254" text-anchor="middle">${left.length?plural(left.length,'шаг остался','шага осталось','шагов осталось'):'всё сделано'}</text></svg>
+ <div class="mid">${nx?`<p class="dim" style="margin:0">Дальше, ${nx[3]} ${plural(nx[3],'минута','минуты','минут')}</p><h2>${nx[1]}</h2><button class="go" data-a="play" data-v="${nx[0]}">Начать</button>`:'<h2>Круг замкнут</h2><p class="dim">На сегодня хватит. Отдыхай.</p>'}</div>
+ <div class="foot"><span>${total?`${total} ${plural(total,'день','дня','дней')}`:'Первый день'}</span><span>${n?`${PRAY[n.i]} ${n.at}`:''}</span></div>
+ ${S.flags[t]?.card?`<div class="box"><p class="dim sm">${c[0]}</p><h3>${c[1]}</h3></div>`:'<button style="width:100%;min-height:54px;border-radius:27px" data-a="card">Открыть карточку дня</button>'}
+ ${S.rule?`<div class="box"><p class="dim sm">Правило недели</p><h3>${esc(S.rule)}</h3></div>`:''}`},
 
-mind(){if(G)return game();const q=SHIFT[dayNo()%SHIFT.length],td=GAMES[dayNo()%3];
- return `<h1>Голова</h1><p class="dim">Тренировка дня: ${td[1].toLowerCase()}. Можно выбрать и другую.</p>
- ${[td,...GAMES.filter(g=>g!=td)].map((g,i)=>`<div class="box row"><div class="f"><h3>${g[1]}</h3><p class="dim sm">${g[2]}${S.best[g[0]]?`. Рекорд: ${S.best[g[0]]}`:''}</p></div><button data-a="game" data-v="${g[0]}" ${i?'':'style="background:var(--c);color:#131318;font-weight:800"'}>Играть</button></div>`).join('')}
- <p class="dim sm">Игры тренируют в первую очередь сам навык игры. Для головы не меньше важны сон, движение и учёба.</p>
- <h2>Сдвиг мышления</h2><p>Мысль: «${q[0]}». Чем её заменить?</p>
- ${q[1].map((x,i)=>`<button class="op ${shiftPick==i?'pick':''}" data-a="shift" data-v="${i}">${x}</button>`).join('')}
- ${shiftPick!=null?`<div class="box" role="status"><h3>${shiftPick==GOOD[dayNo()%SHIFT.length]?'Да, эта мысль помогает действовать':'Эта мысль оставит тебя на месте. Попробуй другую'}</h3><p>${q[2]}</p></div>`:''}`},
+mind(){if(Q)return quiz();if(G)return game();
+ return hub('h','Голова','Пять вопросов: логика, память и мышление')+`<h2>Тренировки</h2>${GAMES.map(g=>`<button class="st" data-a="game" data-v="${g[0]}"><span><b>${g[1]}</b><small>${g[2]}</small></span><em>${S.best[g[0]]?'Рекорд '+S.best[g[0]]:'Играть'}</em></button>`).join('')}`},
 
-state(){if(ex=='air')return air();if(ex=='cbt')return `<h1>Разбор мысли</h1><p class="dim">Проверь мысль, как будто её сказал друг.</p>${area('c1','Какая мысль мучает?')}${area('c2','Какие факты за неё?')}${area('c3','Какие факты против?')}${area('c4','Более честная мысль')}<button class="go" data-a="cbt">Сохранить разбор</button><button class="ln" data-a="ex" data-v="">Назад</button>`;
- const e=D.e||[],n=D.n||5,last=S.moods.filter(x=>x.d==key()).at(-1),hard=last&&last.e.some(x=>HARD.includes(x));
- return `<h1>Что сейчас внутри?</h1><p class="dim">Выбери одно или несколько</p>${chips(EMO,x=>e.includes(x),'emo')}
- <label>Насколько сильно: <span id="nv">${n}</span> из 10<input type="range" id="f-n" data-d="n" min="1" max="10" value="${n}"></label>${area('why','Из-за чего? <span class="dim" style="font-weight:400">можно пропустить</span>','placeholder="Что случилось и о чём думаешь"')}
- <h3>Кто или что повлияло?</h3>${chips(INF,x=>(D.w||[]).includes(x),'inf')}${field('w2','Или своё','maxlength="60" placeholder="Имя или причина"')}<button class="go" data-a="mood">Записать</button>
- ${last?`<div class="box" role="status"><h3>${hard?'Записал. Попробуй одно упражнение':'Записал. Что помогло так себя чувствовать?'}</h3><p class="dim">${hard?(last.e.includes('Усталость')?'Если дело в усталости, сон и еда важнее любых техник.':'Чувство не нужно прогонять. Достаточно дать ему немного места.'):'Запомни это и повтори завтра.'}</p></div>`:''}
+state(){if(Q)return quiz();if(ex=='air')return air();if(ex=='cbt')return `<h1>Разбор мысли</h1><p class="dim">Проверь мысль, как будто её сказал друг.</p>${area('c1','Какая мысль мучает?')}${area('c2','Какие факты за неё?')}${area('c3','Какие факты против?')}${area('c4','Более честная мысль')}<button class="go" data-a="cbt">Сохранить разбор</button><button class="ln" data-a="ex" data-v="">Назад</button>`;
+ const last=S.moods.filter(x=>x.d==key()).at(-1),hard=last&&last.e.some(x=>HARD.includes(x));
+ return hub('s','Состояние','Пять коротких вопросов о том, что внутри. Неправильных ответов нет')+`
  <h2>Упражнения</h2><div class="two"><button data-a="ex" data-v="air">Дыхание, 2 мин</button><button data-a="ex" data-v="cbt">Разбор мысли</button></div>
  <button class="ln" data-a="help">Мне совсем тяжело</button>
  ${help||last&&last.n>=9&&hard?`<div class="box"><h3>Не оставайся с этим один на один</h3><p>Напиши или позвони близкому: «Мне плохо, побудь со мной на связи».</p><p>Если есть мысли навредить себе или опасность рядом, звони <a href="tel:112">112</a>. В некоторых странах номер другой.</p><p>Бесплатные линии поддержки по странам: <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a></p></div>`:''}
  ${S.moods.length||S.notes.length?`<h2>Последние записи</h2>${[...S.moods.map(x=>({...x,z:'moods',ti:x.e.join(', ')+`, ${x.n} из 10`,tx:[x.w.length?'Повлияло: '+x.w.join(', '):'',x.why].filter(Boolean).join('\n')})),...S.notes.map(x=>({...x,z:'notes',ti:x.k,tx:x.x}))].sort((a,b)=>b.d.localeCompare(a.d)||b.id.localeCompare(a.id)).slice(0,20).map(x=>`<div class="tx"><div><b style="white-space:normal">${esc(x.ti)}</b><br><span class="dim sm">${nice(x.d)} ${esc(x.t)}</span>${x.tx?`<p class="sm" style="white-space:pre-line">${esc(x.tx)}</p>`:''}</div><button class="x" data-a="del" data-z="${x.z}" data-v="${esc(x.id)}" aria-label="Удалить запись">×</button></div>`).join('')}`:''}
  <p class="dim sm">Приложение помогает с привычками, но не заменяет психолога или врача.</p>`},
 
-money(){const t=key(),m=t.slice(0,7),end=new Date(dt(t).getFullYear(),dt(t).getMonth()+1,0).getDate(),left=end-dt(t).getDate()+1;
+money(){if(Q)return quiz();const t=key(),m=t.slice(0,7),end=new Date(dt(t).getFullYear(),dt(t).getMonth()+1,0).getDate(),left=end-dt(t).getDate()+1;
  const out=sum(x=>x.k=='out'&&x.d.startsWith(m)&&x.d<=t),now=sum(x=>x.k=='out'&&x.d==t),can=(S.budget-(out-now))/left-now,rest=S.budget-out;
  const k=D.k||'out',saved=S.goal.had+sum(x=>x.k=='save'),les=LESSONS[dayNo()%LESSONS.length],by=CATS.map(c=>[c,sum(x=>x.k=='out'&&x.c==c&&x.d.startsWith(m)),S.limits[c]||0]).filter(x=>x[1]||x[2]),mx=Math.max(...by.map(x=>x[1]),1);
- return `<h1>Деньги</h1>${S.budget?`<p class="dim">${can>=0?'Можно потратить сегодня':'Сегодня сверх плана на'}</p><div class="big" ${can<0?'style="color:var(--s)"':''}>${mon(Math.floor(Math.abs(can)))}</div><p class="dim">${rest>=0?`До конца месяца осталось ${mon(rest)}`:`Бюджет месяца превышен на ${mon(-rest)}`}</p>`:`<p class="dim">Задай бюджет на месяц, и здесь появится сумма на день.</p><button data-a="nav" data-v="setup">Задать бюджет</button>`}
+ return hub('m','Деньги','Три вопроса и траты за день')+`<div style="height:26px"></div>${S.budget?`<p class="dim">${can>=0?'Можно потратить сегодня':'Сегодня сверх плана на'}</p><div class="big" ${can<0?'style="color:var(--s)"':''}>${mon(Math.floor(Math.abs(can)))}</div><p class="dim">${rest>=0?`До конца месяца осталось ${mon(rest)}`:`Бюджет месяца превышен на ${mon(-rest)}`}</p>`:`<p class="dim">Задай бюджет на месяц, и здесь появится сумма на день.</p><button data-a="nav" data-v="setup">Задать бюджет</button>`}
  <div class="box"><div class="chips">${[['out','Трата'],['in','Доход'],['save','Отложить']].map(x=>`<button data-a="kind" data-v="${x[0]}" aria-pressed="${k==x[0]}">${x[1]}</button>`).join('')}</div>
  ${field('a','Сумма, '+esc(S.cur),'inputmode="decimal" autocomplete="off" placeholder="0"')}${k=='out'?chips(CATS,x=>(D.c||'Еда')==x,'cat'):''}
  <div class="two">${field('note','Заметка','maxlength="200"')}<label>День<input type="date" id="f-d" data-d="d" max="${t}" value="${val('d')||t}"></label></div>
  <p id="err" role="alert" style="color:var(--s)"></p><button class="go" data-a="tx">${{out:'Добавить трату',in:'Добавить доход',save:'Отложить'}[k]}</button>${done(t,'m')?'':'<button class="ln" data-a="none">Сегодня трат не было</button>'}</div>
  ${S.goal.target?`<h2>${esc(S.goal.name||'Моя цель')}</h2><div class="row"><span>${mon(saved)} из ${mon(S.goal.target)}</span><b>${Math.floor(saved/S.goal.target*100)}%</b></div><div class="bar"><i style="width:${Math.min(100,saved/S.goal.target*100)}%"></i></div>`:''}
- ${by.length?`<h2>Траты за месяц: ${mon(out)}</h2>${by.map(x=>`<div class="row"><span>${x[0]}</span><span><b>${mon(x[1])}</b>${x[2]?` <span class="dim">из ${mon(x[2])}</span>`:''}</span></div><div class="bar ${x[2]&&x[1]>x[2]?'s':''}"><i style="width:${Math.min(100,x[1]/(x[2]||mx)*100)}%"></i></div>`).join('')}`:''}
+ ${by.length?`<h2>Траты за месяц: ${mon(out)}</h2>${by.map(x=>`<div class="row"><span>${x[0]}</span><span><b>${mon(x[1])}</b>${x[2]?` <span class="dim">из ${mon(x[2])}</span>`:''}</span></div><div class="bar ${x[2]&&x[1]>x[2]?'over':''}"><i style="width:${Math.min(100,x[1]/(x[2]||mx)*100)}%"></i></div>`).join('')}`:''}
  <div class="box"><p class="dim sm">Урок дня</p><h3>${les[0]}</h3><p>${les[1]}</p><p><b>Сделай:</b> ${les[2]}</p></div>
  ${S.tx.length?`<h2>Записи</h2>${[...S.tx].sort((a,b)=>b.d.localeCompare(a.d)||b.id.localeCompare(a.id)).slice(0,money?500:12).map(x=>`<div class="tx"><div>${x.k=='out'?x.c:x.k=='in'?'Доход':'В накопления'}<br><span class="dim sm">${nice(x.d)}${x.note?', '+esc(x.note):''}</span></div><b>${x.k=='in'?'+':x.k=='out'?'−':''}${mon(x.a)}</b><button class="x" data-a="del" data-z="tx" data-v="${esc(x.id)}" aria-label="Удалить запись">×</button></div>`).join('')}${S.tx.length>12&&!money?'<button class="ln" data-a="all">Показать больше</button>':''}`:''}`},
 
-people(){pi??=dayNo()%SIT.length;const q=SIT[pi],r=pi%3,o=q[2].map((_,i)=>q[2][(i+r)%3]);
- const mn=q[0]=='Манипуляции',bd=S.brave.find(x=>x.d==key());
- return `<h1>Люди</h1><div class="box"><p class="dim sm">Шаг смелости${S.brave.length?`, уже сделано: ${S.brave.length}`:''}</p><h3 style="font-size:20px">${BRAVE[bd?bd.i:S.lv]}</h3>${bd?'<p>Сделано. Следующий шаг завтра, на сегодня хватит.</p>':`<p class="dim">Волноваться нормально. Смелость растёт от маленьких повторов, быть громким не обязательно.</p><button class="go" data-a="brave">Я сделал</button><div class="row">${S.lv?'<button class="ln" data-a="easy">Полегче</button>':'<span></span>'}${S.lv<BRAVE.length-1?'<button class="ln" data-a="hard">Посложнее</button>':''}</div>`}</div><h2>Ситуация</h2>${chips(['Девушки','Друзья','Харизма','Манипуляции'],x=>x==q[0],'who')}<div class="box"><h3 style="font-size:20px">${q[1]}</h3></div><p class="dim">${mn?'Что здесь происходит?':'Что ответишь или сделаешь?'}</p>
- ${o.map((x,i)=>`<button class="op ${pick==i?'pick':''}" data-a="pick" data-v="${i}">${x[0]}${pick!=null?`<small><b>${(mn?['Не похоже.','Близко.','Верно.']:['Лучше не надо.','Можно точнее.','Хороший вариант.'])[x[1]]}</b> ${x[2]}</small>`:''}</button>`).join('')}
- ${pick!=null?`<h2>А как скажешь ты?</h2>${area('own','Своими словами')}<button class="go" data-a="own">Сохранить мой ответ</button>
- ${own?'<div class="box" role="status"><h3>Записал. Проверь свой ответ</h3><p>Есть ли в нём факт без «вечно» и «никогда»?</p><p>Понятно ли, что чувствуешь или чего хочешь?</p><p>Может ли человек спокойно сказать «нет»?</p><p class="dim sm">Ответ лежит в «Состоянии», в последних записях.</p></div>':''}<button class="ln" data-a="next">Ещё ситуация</button>`:''}
- <h2>Проверить отношения</h2><p class="dim">Вспомни одного человека и отметь, что повторяется. Отметки не сохраняются.</p>${chips(SIGNS,x=>signs.includes(x),'sign')}${signs.length?`<div class="box" role="status">${signs.includes(SIGNS[7])?'<h3>Угрозы и контроль опасны сами по себе</h3><p>Не разбирайся один. Расскажи тому, кому доверяешь. Если есть опасность, звони <a href="tel:112">112</a>.</p>':signs.length<3?'<h3>Повод поговорить, но не приговор</h3><p>Скажи прямо: «Мне неприятно, когда ты так делаешь. Давай иначе». Смотри, что изменится.</p>':'<h3>Похоже на систему давления</h3><p>Не решай ничего сразу, держи связь с близкими и обсуди это с человеком со стороны. Реакция на твоё спокойное «нет» многое покажет.</p>'}<p class="dim sm">По словам нельзя точно узнать намерение. Смотри на повторы и на то, уважают ли твой отказ.</p></div>`:''}`},
+people(){if(Q)return quiz();const bd=S.brave.find(x=>x.d==key());
+ return hub('p','Люди','Три ситуации. Выбери ответ и узнай, почему')+`<h2>Своя тема</h2><div class="two">${['Девушки','Друзья','Харизма','Манипуляции'].map(x=>`<button data-a="play" data-v="p" data-t="${x}">${x}</button>`).join('')}</div>
+ <div class="box"><p class="dim sm">Шаг смелости${S.brave.length?`, уже сделано: ${S.brave.length}`:''}</p><h3 style="font-size:20px">${BRAVE[bd?bd.i:S.lv]}</h3>${bd?'<p>Сделано. Следующий шаг завтра, на сегодня хватит.</p>':`<p class="dim">Волноваться нормально. Смелость растёт от маленьких повторов, быть громким не обязательно.</p><button class="go" data-a="brave">Я сделал</button><div class="row">${S.lv?'<button class="ln" data-a="easy">Полегче</button>':'<span></span>'}${S.lv<BRAVE.length-1?'<button class="ln" data-a="hard">Посложнее</button>':''}</div>`}</div> <h2>Проверить отношения</h2><p class="dim">Вспомни одного человека и отметь, что повторяется. Отметки не сохраняются.</p>${chips(SIGNS,x=>signs.includes(x),'sign')}${signs.length?`<div class="box" role="status">${signs.includes(SIGNS[7])?'<h3>Угрозы и контроль опасны сами по себе</h3><p>Не разбирайся один. Расскажи тому, кому доверяешь. Если есть опасность, звони <a href="tel:112">112</a>.</p>':signs.length<3?'<h3>Повод поговорить, но не приговор</h3><p>Скажи прямо: «Мне неприятно, когда ты так делаешь. Давай иначе». Смотри, что изменится.</p>':'<h3>Похоже на систему давления</h3><p>Не решай ничего сразу, держи связь с близкими и обсуди это с человеком со стороны. Реакция на твоё спокойное «нет» многое покажет.</p>'}<p class="dim sm">По словам нельзя точно узнать намерение. Смотри на повторы и на то, уважают ли твой отказ.</p></div>`:''}`},
 
 talk(){topic??=dayNo()%TOPICS.length;const q=TOPICS[topic],old=news?gap(news.date,key()):0;
  return `<h1>О чём говорить</h1><div class="box"><p class="dim sm">Тема для разговора</p><h3 style="font-size:22px">${q[0]}</h3><p class="dim">Потом спроси: «${q[1]}»</p><button data-a="topic">Другая тема</button></div>
@@ -312,7 +300,7 @@ function nextPray(){const t=times();if(!t)return null;const n=Date.now();let i=t
 function prayBox(pr){const c=S.pc,t=times(),n=t&&nextPray(),sel=(id,l,o,v)=>`<label>${l}<select id="${id}" data-pc="${id}">${o.map(x=>`<option value="${x[0]}" ${x[0]==v?'selected':''}>${x[1]}</option>`).join('')}</select></label>`,cities=sel('pcity','Город',[['','Выбери город'],...Object.keys(CITY).sort((a,b)=>a.localeCompare(b,'ru')).map(x=>[x,x])],c?.city||'');
  if(!c)return cities+chips(PRAY,x=>pr.includes(x),'pray')+'<p class="dim sm">Выбери город, и здесь появится время. Если твоего нет, напиши Claude в чате, он добавит.</p>';
  if(!t)return chips(PRAY,x=>pr.includes(x),'pray')+'<p class="dim">Расчёт времени не загрузился. Обнови страницу.</p>';
- return `${n?`<p class="dim">${PRAY[n.i]} через ${n.left}</p><div class="big">${n.at}</div>`:''}<div style="margin-top:16px">${PRAY.map((x,i)=>`<button class="st ${pr.includes(x)?'ok':''}" data-a="pray" data-v="${x}" aria-pressed="${pr.includes(x)}"><i>${pr.includes(x)?'<svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3.5" fill="none" stroke="#131318" stroke-width="2.4"/></svg>':''}</i><span><b>${x}</b>${i?'':`<small>До восхода в ${t.f(t.rise)}</small>`}</span><b>${t.f(t.list[i])}</b></button>`).join('')}</div>
+ return `${n?`<p class="dim">${PRAY[n.i]} через ${n.left}</p><div class="big">${n.at}</div>`:''}<div style="margin-top:16px">${PRAY.map((x,i)=>`<button class="st ${pr.includes(x)?'ok':''}" data-a="pray" data-v="${x}" aria-pressed="${pr.includes(x)}"><i>${pr.includes(x)?'<svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3.5" fill="none" stroke="#131416" stroke-width="2.4"/></svg>':''}</i><span><b>${x}</b>${i?'':`<small>До восхода в ${t.f(t.rise)}</small>`}</span><b>${t.f(t.list[i])}</b></button>`).join('')}</div>
  <details><summary style="padding:12px 0;cursor:pointer;font-weight:600">${esc(c.city)}: город и точность</summary>${cities}${sel('pm','Метод расчёта',Object.entries(METH),c.m)}${sel('pa','Аср',[['h','Ханафитский мазхаб'],['s','Шафиитский, маликитский, ханбалитский']],c.asr)}<p class="dim sm">Отличается от мечети? Добавь или убери минуты:</p><div class="two">${PRAY.map((x,i)=>`<label>${x}<input type="number" id="po${i}" data-pc="o${i}" min="-60" max="60" value="${c.off[i]}"></label>`).join('')}</div></details>`}
 function hijri(d){if(!HF)return'';const h=hp(d);return `${h.day} ${HM[h.month-1]} ${h.year} года хиджры, по расчёту`}
 function ramadan(){if(!HF)return null;for(let i=0;i<400;i++){const k=add(key(),i);if(hp(dt(k)).month==9)return[i,dt(k).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})]}return null}
@@ -325,6 +313,35 @@ function influence(){const from=add(key(),-29),c=new Map();for(const x of S.mood
  const l=[...c.values()],part=(k,o)=>l.filter(x=>x[k]>1&&x[k]>x[o]).sort((a,b)=>b[k]-a[k]).slice(0,5),B=part('b','g'),U=part('g','b'),list=(t,a,k,cl)=>a.length?`<h3>${t}</h3><div class="${cl}" style="margin-top:12px">${a.map(x=>`<div class="row"><span>${esc(x.w)}</span><b>${x[k]} ${plural(x[k],'раз','раза','раз')}</b></div><div class="bar"><i style="width:${x[k]/a[0][k]*100}%"></i></div>`).join('')}</div>`:'';
  return B.length||U.length?list('Чаще рядом с тяжёлыми чувствами',B,'b','s')+list('Чаще рядом с хорошими чувствами',U,'g','m')+'<p class="dim sm">За 30 дней. Это подсказка, с чего начать разговор или перемены, а не список виноватых.</p>':'<p class="dim">Отмечай в «Состоянии», кто или что повлияло. Здесь появится то, что повторилось хотя бы дважды.</p>'}
 
+// ---------- Вопрос и ответ ----------
+const PER=10,level=k=>Math.floor(S.xp[k]/PER)+1,VIEW={h:'mind',s:'state',m:'money',p:'people'};
+function hub(k,t,x){const d=done(key(),k);return `<h1>${t}</h1><div class="lv"><span>Уровень ${level(k)}</span><span>${S.xp[k]%PER} из ${PER} очков</span></div><div class="bar" style="margin-bottom:0"><i style="width:${S.xp[k]%PER/PER*100}%"></i></div><p class="dim">${x}</p><button class="go" data-a="play" data-v="${k}">${d?'Сыграть ещё':'Играть'}</button>`}
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ask=q=>({q:q[0],o:mix([[q[1],2,q[4]],[q[2],0,q[4]],[q[3],0,q[4]]])});
+function play(k,topic){let l;
+ if(k=='h')l=mix([...mix(MINDQ).slice(0,3).map(ask),...mix(SHIFT.map((x,i)=>({q:`Мысль: «${x[0]}». Чем её заменить?`,o:mix(x[1].map((y,j)=>[y,j==GOOD[i]?2:0,x[2]]))}))).slice(0,2)]);
+ if(k=='m')l=[...mix(MONEYQ).slice(0,3).map(ask),{t:'spend',q:'Сколько ты потратил сегодня?'}];
+ if(k=='p')l=mix(SIT.filter(x=>!topic||x[0]==topic)).slice(0,3).map(x=>({sub:x[0],sit:x[1],q:x[1],o:mix(x[2]),mn:x[0]=='Манипуляции'}));
+ if(k=='s'){l=[{t:'many',q:'Что сейчас внутри?',sub:'Можно выбрать несколько',l:EMO,f:'e'},{t:'one',q:'Насколько это сильно?',l:[['Едва заметно',2],['Слегка',4],['Средне',6],['Сильно',8],['Очень сильно',10]],f:'n'},{t:'many',q:'Кто или что повлияло?',sub:'Можно пропустить',l:INF,f:'w',skip:1},{t:'text',q:'Хочешь добавить словами?'},{t:'one',q:'Что тебе сейчас нужно?',l:[['Успокоиться','air'],['Разобраться в мысли','cbt'],['Поговорить с кем-то','talk'],['Просто записать','']],f:'need'}];delete D.need;delete D.n}
+ Q={k,l,i:0,ok:0,pick:null,topic};render();scrollTo(0,0);$('app').focus({preventScroll:true})}
+function quiz(){const q=Q.l[Q.i];if(Q.end)return result();
+ const top=`<div class="pg" role="img" aria-label="Вопрос ${Q.i+1} из ${Q.l.length}">${Q.l.map((_,i)=>`<i class="${i<=Q.i?'on':''}"></i>`).join('')}<button class="x" data-a="stop" aria-label="Закрыть игру">×</button></div>${q.sub?`<p class="dim" style="margin:24px 0 -16px">${q.sub}</p>`:''}<h1>${q.q}</h1>`,end=x=>`<div class="end">${x}</div>`,next=(t,off)=>end(`<button class="go" data-a="qnext" ${off?'disabled style="opacity:.35"':''}>${t}</button>`);let b;
+ if(q.t=='many'){const v=D[q.f]||[];b=`<div class="two">${q.l.map(x=>`<button class="an" data-a="qmany" data-v="${x}" aria-pressed="${v.includes(x)}">${x}</button>`).join('')}</div>`+next(v.length||!q.skip?'Дальше':'Пропустить',!v.length&&!q.skip)}
+ else if(q.t=='one')b=q.l.map((x,i)=>`<button class="an" data-a="qone" data-v="${i}" aria-pressed="${D[q.f]===x[1]}">${x[0]}</button>`).join('');
+ else if(q.t=='text')b=field('w2','Кто или что ещё повлияло','maxlength="60"')+area('why','Что случилось')+next('Дальше');
+ else if(q.t=='spend')b=field('a','Сумма, '+esc(S.cur),'inputmode="decimal" autocomplete="off" placeholder="0"')+chips(CATS,x=>(D.c||'Еда')==x,'cat')+'<p id="err" role="alert" style="color:var(--no)"></p>'+end('<button class="go" data-a="qspend">Записать и закончить</button><button class="ln" style="width:100%" data-a="qnone">Сегодня трат не было</button>');
+ else{const p=Q.pick,say=q.mn?['Не похоже','Близко','Верно']:q.sit?['Лучше не надо','Можно точнее','Хороший ответ']:['Неверно','','Верно'];
+  b=q.o.map((x,i)=>{const show=p!=null&&(i==p||x[1]==2);return `<button class="an ${show?x[1]==2?'yes':i==p&&!x[1]?'no':'':''}" data-a="qpick" data-v="${i}" ${p!=null?'aria-disabled="true"':''}>${x[0]}${show?`<b>${say[x[1]]}</b>`:''}</button>`}).join('')+(p!=null?`<div role="status"><p>${q.o[p][2]}</p>${q.sit&&q.o[p][1]<2?`<p class="dim">${q.o.find(x=>x[1]==2)[2]}</p>`:''}</div>`+next(Q.i+1<Q.l.length?'Дальше':'Результат'):'')}
+ return `<div class="qz">${top}${b}</div>`}
+function result(){const k=Q.k,n=Q.l.filter(x=>x.o).length,st=STEPS.find(x=>x[0]==k),rest=STEPS.filter(x=>!done(key(),x[0]))[0],hard=k=='s'&&(Q.e||[]).some(x=>HARD.includes(x));
+ return `<div class="qz"><div style="margin:auto 0;text-align:center"><p class="dim">${st[1]}</p>${n?`<div class="num">${Q.ok}<span class="dim" style="font-size:.4em;letter-spacing:0"> из ${n}</span></div>`:'<h1 style="margin:0">Записано</h1>'}<h2 style="margin-top:20px">+${Q.got} ${plural(Q.got,'очко','очка','очков')}${Q.up?`. Уровень ${level(k)}!`:''}</h2>
+ <p class="dim">${k=='s'?(Q.need=='talk'?'Напиши близкому: «Мне сейчас непросто, можешь поговорить?»':hard?'Чувство не нужно прогонять. Дай ему немного места.':'Запомни, что помогло, и повтори завтра.'):Q.ok==n?'Чисто. Всё верно.':'Ошибки тоже тренируют. Сыграй ещё раз, вопросы сменятся.'}</p></div>
+ ${hard&&Q.n>=9?'<div class="box"><h3>Не оставайся с этим один на один</h3><p>Позвони близкому. Если есть мысли навредить себе или опасность рядом, звони <a href="tel:112">112</a>. Линии поддержки: <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a></p></div>':''}
+ ${k=='p'?`<details><summary style="padding:12px 0;cursor:pointer;font-weight:600">А как скажешь ты?</summary><p>${Q.l.at(-1).sit}</p>${area('own','Своими словами')}<button data-a="own">Сохранить ответ</button></details>`:''}
+ <div class="end">${k=='s'&&(Q.need=='air'||Q.need=='cbt')?`<button class="go" data-a="ex" data-v="${Q.need}">${Q.need=='air'?'Подышать две минуты':'Разобрать мысль'}</button>`:rest?`<button class="go" data-a="play" data-v="${rest[0]}">Дальше: ${rest[1].toLowerCase()}</button>`:''}<button class="ln" style="width:100%" data-a="stop">${rest?'К кругу':'Круг замкнут. Закончить'}</button></div></div>`}
+function finishQ(){const k=Q.k,was=level(k);Q.got=Q.l.some(x=>x.o)?Q.ok+1:3;S.xp[k]+=Q.got;Q.up=level(k)>was;Q.end=true;if(k=='h'||k=='p'||k=='m')flag(k);else save();render();scrollTo(0,0)}
+function stepQ(){if(Q.i+1>=Q.l.length)return finishQ();Q.i++;Q.pick=null;render();scrollTo(0,0);$('app').focus({preventScroll:true})}
+
 // ---------- Игры ----------
 const R=n=>Math.floor(Math.random()*n),COL=[['Синий','--h'],['Красный','--s'],['Зелёный','--m'],['Жёлтый','--p']];
 function start(t){clearInterval(timer);G={t,i:0,ok:0,len:4,bad:0,msg:''};round()}
@@ -333,7 +350,7 @@ function round(){if(G.t=='num'){if(G.bad>1||G.len>12)return finish();G.q=Array.f
  else{if(G.i>=6)return finish();const a=1+R(9),b=2+R(6),t=(G.i+R(2))%4;let s;if(t==0)s=[0,1,2,3,4].map(i=>a+b*i);else if(t==1)s=[0,1,2,3,4].map(i=>a*2**i);else if(t==2){s=[a];for(let i=0;i<4;i++)s.push(s[i]+b+i)}else{s=[a,a+b];for(let i=2;i<6;i++)s.push(s[i-1]+s[i-2])}
   const y=s.at(-1),o=new Set([y]);while(o.size<4)o.add(Math.max(1,y+(R(2)?1:-1)*(1+R(Math.max(4,b)))));G.s=s.slice(0,-1);G.y=y;G.o=[...o].sort((x,z)=>x-z);render()}}
 function finish(){G.score=G.t=='num'?(G.ok?G.len-1:0):G.ok;G.end=true;G.rec=G.score>S.best[G.t];if(G.rec)S.best[G.t]=G.score;flag('h');render()}
-function game(){const g=GAMES.find(x=>x[0]==G.t);if(G.end)return `<h1>${G.rec?'Новый рекорд':'Готово'}</h1><div class="stage"><div><div class="num" style="color:var(--c)">${G.score}</div><p>${{num:'цифр подряд',col:'верных из 16',ser:'верных из 6'}[G.t]}</p></div></div><button class="go" data-a="game" data-v="${G.t}">Ещё раз</button><button class="go" style="background:var(--up);color:var(--ink)" data-a="quit">К сдвигу мышления</button>`;
+function game(){const g=GAMES.find(x=>x[0]==G.t);if(G.end)return `<h1>${G.rec?'Новый рекорд':'Готово'}</h1><div class="stage"><div><div class="num" style="color:var(--c)">${G.score}</div><p>${{num:'цифр подряд',col:'верных из 16',ser:'верных из 6'}[G.t]}</p></div></div><button class="go" data-a="game" data-v="${G.t}">Ещё раз</button><button class="go" style="background:var(--up);color:var(--ink)" data-a="quit">Готово</button>`;
  const top=`<div class="row"><h1>${g[1]}</h1><button data-a="quit">Выйти</button></div><p class="dim" role="status">${G.msg||g[2]}</p>`;
  if(G.t=='num')return top+(G.show?`<div class="stage"><span>${G.q}</span></div><p class="dim">Запоминай</p>`:`<form data-f="num"><label>Какое было число?<input id="ans" inputmode="numeric" autocomplete="off"></label><button class="go">Проверить</button></form>`);
  if(G.t=='col')return top+`<div class="stage"><span style="color:var(${COL[G.c][1]})">${COL[G.w][0]}</span></div><div class="two">${COL.map((c,i)=>`<button data-a="col" data-v="${i}">${c[0]}</button>`).join('')}</div><p class="dim">${G.i+1} из 16</p>`;
@@ -343,38 +360,38 @@ function breathe(){const t0=Date.now();let was='';clearInterval(timer);const tic
  const c=s%10,i=c<4,p=i?'Вдох':'Выдох';a.textContent=`${p} ${i?c+1:c-3}`;if(p!=was){was=p;a.style.transitionDuration=i?'4s':'6s';a.style.transform=`scale(${i?1:.68})`}const l=120-s;$('airt').textContent=`Осталось ${Math.floor(l/60)}:${String(l%60).padStart(2,'0')}`};timer=setInterval(tick,250);tick()}
 
 // ---------- Управление ----------
-const NAV=[['today','Сегодня',''],['state','Состояние','s'],['money','Деньги','m'],['people','Люди','p'],['week','Неделя','']],CLS={mind:'h',state:'s',money:'m',people:'p',talk:'p'};
+const NAV=[['today','Круг',''],['islam','Ислам',''],['talk','Разговор',''],['week','Неделя',''],['setup','Ещё','']],CLS={mind:'h',state:'s',money:'m',people:'p',talk:'p'};
 let view='today',drawn=key();
 const go=v=>{if(location.hash=='#'+v)route();else location.hash=v};
-function route(){$("toast").hidden=true;clearInterval(timer);G=null;ex='';help=false;wipe=false;backup=false;copyText='';pick=null;own=false;signs=[];zk=false;shiftPick=null;wkOff=0;money='';let v=location.hash.slice(1);if(!V[v])v='today';if(!S.ready)v='setup';if(v=='lock')v='today';if(locked)v='lock';view=v;
+function route(){$("toast").hidden=true;clearInterval(timer);G=null;ex='';help=false;wipe=false;backup=false;copyText='';Q=null;signs=[];zk=false;wkOff=0;money='';let v=location.hash.slice(1);if(!V[v])v='today';if(!S.ready)v='setup';if(v=='lock')v='today';if(locked)v='lock';view=v;
  if(v=='setup'&&!D.su){Object.assign(D,{su:1,cur:S.cur,budget:S.budget||'',gn:S.goal.name,gt:S.goal.target||'',gh:S.goal.had||''});CATS.forEach((c,i)=>D['l'+i]=S.limits[c]||'')}
  render();scrollTo(0,0)}
 function render(){drawn=key();const id=document.activeElement?.id,a=$('app');a.className=CLS[view]||'';a.innerHTML=(lost?'<div class="box s"><h3>Браузер не даёт сохранять записи</h3><p>Выключи приватный режим или открой страницу в другом браузере, иначе записи пропадут.</p></div>':'')+V[view]();
- $('nav').innerHTML=S.ready&&!locked?NAV.map(n=>`<a class="${n[2]}" href="#${n[0]}" ${view==n[0]?'aria-current="page"':''}>${n[1]}</a>`).join(''):'';if(id&&id!='app')$(id)?.focus({preventScroll:true})}
+ $('nav').innerHTML=S.ready&&!locked&&!Q&&!G?NAV.map(n=>`<a class="${n[2]}" href="#${n[0]}" ${(view==n[0]||n[0]=='today'&&CLS[view]&&view!='talk')?'aria-current="page"':''}>${n[1]}</a>`).join(''):'';document.querySelector('nav').hidden=!S.ready||locked||!!Q||!!G;if(id&&id!='app')$(id)?.focus({preventScroll:true})}
 let tt;var undo;function toast(m,u){undo=u;$('toast').innerHTML=`<span style="padding:9px 8px 9px 0">${m}</span>${u?'<button data-a="undo">Вернуть</button>':''}`;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,5000)}
 const clear=(...k)=>{k.forEach(x=>delete D[x]);draft()},err=m=>{$('err').textContent=m};
 const note=(k,x)=>{S.notes.push({id:uid(),d:key(),k,x});save()};
 const A={nav:v=>go(v),game:v=>{start(v);scrollTo(0,0)},quit(){clearTimeout(timer);G=null;render();scrollTo(0,0)},
  pray(v){const t=key(),p=S.pr[t]||[];S.pr[t]=p.includes(v)?p.filter(x=>x!=v):[...p,v];save();render()},zakat(){zk=true;render()},
  card(){flag('card');render()},topic(){let n;do n=R(TOPICS.length);while(n==topic);topic=n;render()},talked(){flag('p');render();toast('Шаг «Люди» засчитан')},
- shift(v){shiftPick=+v;flag('h');render()},
  col(v){const ok=+v==G.c;G.ok+=ok;G.msg=ok?'Верно':'Нет, это был '+COL[G.c][0].toLowerCase();G.i++;round()},ser(v){const ok=+v==G.y;G.ok+=ok;G.msg=ok?'Верно':'Правильно было '+G.y;G.i++;round()},
- emo(v){const e=D.e||[];D.e=e.includes(v)?e.filter(x=>x!=v):[...e,v];draft();render()},
- inf(v){const w=D.w||[];D.w=w.includes(v)?w.filter(x=>x!=v):[...w,v];draft();render()},
  sign(v){signs=signs.includes(v)?signs.filter(x=>x!=v):[...signs,v];render()},
  brave(){const t=key();if(S.brave.some(x=>x.d==t))return;S.brave.push({d:t,i:S.lv});S.lv=Math.min(BRAVE.length-1,S.lv+1);flag('p');render();toast('Шаг смелости засчитан')},
  easy(){S.lv=Math.max(0,S.lv-1);save();render()},hard(){S.lv=Math.min(BRAVE.length-1,S.lv+1);save();render()},
- mood(){if(!D.e?.length)return toast('Выбери хотя бы одно чувство');const n=new Date();S.moods.push({id:uid(),d:key(n),t:n.toTimeString().slice(0,5),e:D.e,n:+D.n||5,why:str(D.why).trim(),w:[...new Set([...(D.w||[]),str(D.w2,60).trim()])].filter(Boolean)});save();clear('e','n','why','w','w2');render();toast('Состояние записано')},
- ex(v){clearInterval(timer);ex=v;render();scrollTo(0,0);if(v=='air')breathe()},help(){help=!help;render()},
+ play(v,b){const t=b.dataset.t;if(view!=VIEW[v]){view=VIEW[v];history.replaceState(null,'','#'+view)}clearTimeout(timer);G=null;ex='';play(v,t)},stop(){Q=null;go('today')},
+ qpick(v){if(Q.pick!=null)return;Q.pick=+v;Q.ok+=Q.l[Q.i].o[v][1]==2;render()},qnext(){stepQ()},
+ qmany(v){const f=Q.l[Q.i].f,a=D[f]||[];D[f]=a.includes(v)?a.filter(x=>x!=v):[...a,v];draft();render()},
+ qone(v){const q=Q.l[Q.i];D[q.f]=q.l[v][1];if(Q.i+1<Q.l.length)return stepQ();
+  const n=new Date();Object.assign(Q,{e:D.e,n:D.n,need:D.need});S.moods.push({id:uid(),d:key(n),t:n.toTimeString().slice(0,5),e:D.e,n:+D.n||5,why:str(D.why).trim(),w:[...new Set([...(D.w||[]),str(D.w2,60).trim()])].filter(Boolean)});clear('e','n','why','w','w2','need');finishQ()},
+ qspend(){const a=num(D.a);if(!a)return err('Напиши сумму больше нуля');S.tx.push({id:uid(),d:key(),k:'out',a,c:D.c||'Еда',note:''});clear('a');finishQ()},qnone(){S.flags[key()]={...S.flags[key()],no:true};finishQ()},
+ ex(v){clearInterval(timer);Q=null;ex=v;render();scrollTo(0,0);if(v=='air')breathe()},help(){help=!help;render()},
  cbt(){const q=['Мысль','За','Против','Честнее'],x=q.map((n,i)=>[n,str(D['c'+(i+1)]).trim()]).filter(y=>y[1]);if(!x.length)return toast('Напиши хотя бы мысль');note('Разбор мысли',x.map(y=>y.join(': ')).join('\n'));clear('c1','c2','c3','c4');ex='';render();scrollTo(0,0);toast('Разбор сохранён')},
  kind(v){D.k=v;draft();render()},cat(v){D.c=v;draft();render()},all(){money='all';render()},
  tx(){const a=num(D.a),d=D.d||key();if(!a)return err('Напиши сумму больше нуля');if(!isDay(d)||d>key())return err('Выбери сегодняшний или прошлый день');S.tx.push({id:uid(),d,k:D.k||'out',a,c:D.c||'Еда',note:str(D.note,200).trim()});save();clear('a','note','d');render();toast('Записано')},
  none(){flag('no');render();toast('День без трат засчитан')},
  del(v,b){const z=b.dataset.z,x=S[z].find(y=>y.id==v);if(!x)return;S[z]=S[z].filter(y=>y!=x);save();render();toast('Удалено',()=>{S[z].push(x);save();render()})},
  undo(){const u=undo;$('toast').hidden=true;u?.()},
- who(v){const l=SIT.map((x,i)=>i).filter(i=>SIT[i][0]==v);pi=l[dayNo()%l.length];pick=null;own=false;clear('own');render()},
- pick(v){pick=+v;flag('p');render()},next(){const c=SIT[pi][0];do pi=(pi+1)%SIT.length;while(SIT[pi][0]!=c);pick=null;own=false;clear('own');render();scrollTo(0,0)},
- own(){const x=str(D.own).trim();if(!x)return toast('Сначала напиши ответ');note('Мой ответ',SIT[pi][1]+'\n'+x);clear('own');own=true;render()},
+ own(){const x=str(D.own).trim();if(!x)return toast('Сначала напиши ответ');note('Мой ответ',Q.l.at(-1).sit+'\n'+x);clear('own');render();toast('Ответ сохранён')},
  wk(v){wkOff=Math.min(0,wkOff+ +v);render()},rule(v){S.rule=v;save();render();toast('Правило появится на главном экране')},myrule(){const x=str(D.rule,300).trim();if(!x)return toast('Сначала напиши правило');clear('rule');A.rule(x)},norule(){S.rule='';save();render()},
  cur(v){D.cur=v;draft();render()},
  setup(){S.cur=D.cur||S.cur;S.budget=num(D.budget);S.goal={name:str(D.gn,80).trim(),target:num(D.gt),had:num(D.gh)};S.limits=Object.fromEntries(CATS.map((c,i)=>[c,num(D['l'+i])]).filter(x=>x[1]));if(!S.ready){S.ready=true;S.start=key()}save();D={};draft();go('today');toast('Сохранено')},
@@ -388,13 +405,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)
 async function unlock(){const b=document.querySelector('.go'),c=$('code').value;if(!c||b.disabled)return;b.disabled=true;b.textContent='Проверяю…';try{const o=JSON.parse(localStorage.getItem(KEY)),k=await derive(c,unb(o.salt)),x=await open(k,o);S=clean(x);K=k;salt=o.salt;locked=false;wipe=false;draft();route()}catch{await new Promise(z=>setTimeout(z,700));b.disabled=false;b.textContent='Открыть';err('Код не подошёл');$('code').select()}}
 async function setCode(){const a=$('code1').value,z=$('code2').value,er=m=>$('cerr').textContent=m,b=document.querySelector('[data-f=setcode] .go');if(b.disabled)return;if(a.length<6)return er('Нужно не меньше 6 знаков');if(/^(.)\1+$/.test(a)||'01234567890123456789'.includes(a)||'9876543210'.includes(a))return er('Такой код легко угадать, выбери другой');if(a!==z)return er('Коды не совпадают');b.disabled=true;b.textContent='Шифрую…';
  try{const u=crypto.getRandomValues(new Uint8Array(16)),k=await derive(a,u);salt=b64(u);K=k;await save();const o=JSON.parse(localStorage.getItem(KEY));if(!isEnc(o))throw 0;await open(k,o);draft();render();toast('Защита включена')}catch{K=null;save();b.disabled=false;b.textContent='Включить защиту';er('Не получилось включить защиту. Записи на месте.')}}
+document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches('g[data-a]')){e.preventDefault();A.nav(e.target.dataset.v)}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.f;if(f=='unlock')return unlock();if(f=='setcode')return setCode();if(!G)return;const ok=$('ans').value.trim()==G.q;G.msg=ok?'Верно, теперь длиннее':'Было '+G.q+(G.bad?'':'. Ещё одна попытка');if(ok){G.ok++;G.len++}else G.bad++;$('ans').blur();round()});
 document.addEventListener('input',e=>{const k=e.target.dataset.d;if(!k)return;D[k]=e.target.value;if(k=='n')$('nv').textContent=D.n;draft()});
 document.addEventListener('change',e=>{const k=e.target.dataset.pc,v=e.target.value;if(!k)return;if(k=='pcity')S.pc=cleanPc({...obj(S.pc),city:v,m:CITY[v]?.[3],off:[]});else if(S.pc){if(k=='pm')S.pc.m=v;else if(k=='pa')S.pc.asr=v;else S.pc.off[+k[1]]=Number(v);S.pc=cleanPc(S.pc)}save();const o=!!document.querySelector('details[open]');render();if(o&&document.querySelector('details'))document.querySelector('details').open=true});
 // обратный отсчёт до намаза, не трогая поля ввода
 let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(K&&away&&Date.now()-away>60000)lock()});
 setInterval(()=>{if(!document.hidden&&(view=='islam'||view=='today')&&S.pc&&!document.querySelector('details[open]')&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName))render()},60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&drawn!=key()&&!G&&!ex){pi=null;pick=null;shiftPick=null;render()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&drawn!=key()&&!G&&!Q&&!ex)render()});
 addEventListener('hashchange',route);route();
 // расписание намаза грузится отдельно и не задерживает первый экран
 window.again=()=>{if(view=='today'||view=='islam')render()};
